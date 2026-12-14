@@ -57,7 +57,12 @@ body {
 .post-content :is(h2,h3,h4) { font-family: var(--sans); font-weight: 750; margin: 1.8em 0 .65em; line-height: 1.35; }
 .post-content h2 { font-size: 1.4em; }
 .post-content h3 { font-size: 1.25em; }
-.post-content table { display: block; overflow: auto; font: 15px/1.6 var(--sans); }
+.post-content .table-scroll { max-width: 100%; overflow-x: auto; }
+.post-content table { font: 15px/1.6 var(--sans); border-radius: 0; }
+.post-content :is(th, td) { overflow-wrap: normal; }
+@media (max-width: 600px) {
+  .post-content table :is(th, td) { padding: 8px; font-size: 14px; }
+}
 .post-content pre { font-size: 15px; overflow: auto; }
 .post-content img { border-radius: 0; height: auto; }
 .article-reading-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
