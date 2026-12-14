@@ -12,7 +12,7 @@ from app.services.content import (
     load_article_content,
     load_article_content_by_slug,
     load_article_metadata,
-    latest_note,
+    recent_notes,
     load_section,
     slugify_tag,
 )
@@ -22,7 +22,7 @@ def register_routes(app):
     @app.route("/", strict_slashes=False)
     def index():
         articles = load_article_metadata()[:5]
-        return render_template("index.html", articles=articles, note=latest_note())
+        return render_template("index.html", articles=articles, notes=recent_notes())
 
     @app.route("/notes/", strict_slashes=False)
     def notes():

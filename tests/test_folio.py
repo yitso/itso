@@ -67,9 +67,13 @@ class FolioTest(unittest.TestCase):
         note = self.notes / "2026-01-02-1700.md"
         urls = ["https://x.com/example/status/123", "https://www.linkedin.com/feed/update/urn:li:activity:123/"]
         note.write_text(f"---\nx: {urls[0]}\nlinkedin: {urls[1]}\n---\nLatest **note**")
+        (self.notes / "2026-01-01-0800.md").write_text("Oldest note")
         home = self.page("/")
         notes = self.page("/notes/")
-        self.assertNotIn("Earlier note", home)
+        self.assertLess(home.index("17:00"), home.index("09:00"))
+        self.assertIn("Earlier note", home)
+        self.assertNotIn("Oldest note", home)
+        self.assertIn("Oldest note", notes)
         self.assertIn("/itso/notes/#note-2026-01-02-1700", home)
         self.assertLess(notes.index("Latest"), notes.index("Earlier note"))
         for page in (home, notes):

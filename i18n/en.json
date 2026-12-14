@@ -1,7 +1,6 @@
 {
   "notes.discuss_x": "Discuss on X",
   "notes.discuss_linkedin": "Discuss on LinkedIn",
-  "home.latest_note": "Latest note",
   "home.all_notes": "All notes",
   "home.photo": "View photo",
 
@@ -9,7 +8,7 @@
   "navbar.about": "About",
   "notes.empty": "No notes yet.",
   "home.title": "Home",
-  "home.view_all_articles": "View All Posts",
+  "home.view_all_articles": "All posts",
   "navbar.home": "Home",
   "navbar.all_articles": "Posts",
   "navbar.tags": "Tags",

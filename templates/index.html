@@ -7,24 +7,31 @@
   {% if profile.enabled %}<hr>{% endif %}
     <div class="row">
         <div class="col-md-8 col-md-offset-2">
-            {% if note %}
-            <section class="latest-note">
-              <div class="latest-note-meta">
-                <h2>{{ t('home.latest_note') }}</h2>
-                <time datetime="{{ note.date.isoformat() }}">{{ note.date|date_i18n }}</time>
+            {% if notes %}
+            <section class="home-notes">
+              <div class="home-heading">
+                <h2>{{ t('navbar.notes') }}</h2>
                 <a href="{{ page_url('/notes/') }}">{{ t('home.all_notes') }} →</a>
               </div>
-              <a class="latest-note-text" href="{{ page_url('/notes/') }}#note-{{ note.id }}">
-                {{ (note.body|striptags|trim or t('home.photo'))|truncate(160, true, '…') }}
-              </a>
-              {% include "_note_discussion.html" %}
+              <ol class="note-timeline">
+                {% for note in notes %}
+                <li>
+                  <time datetime="{{ note.date.isoformat() }}">{{ note.date|date_i18n }} · {{ note.date.strftime('%H:%M') }}</time>
+                  <a class="latest-note-text" href="{{ page_url('/notes/') }}#note-{{ note.id }}">
+                    {{ (note.body|striptags|trim or t('home.photo'))|truncate(160, true, '…') }}
+                  </a>
+                  {% include "_note_discussion.html" %}
+                </li>
+                {% endfor %}
+              </ol>
             </section>
+            <div class="home-heading">
+              <h2>{{ t('navbar.all_articles') }}</h2>
+              <a href="{{ posts_url }}">{{ t('home.view_all_articles') }} →</a>
+            </div>
             {% endif %}
             {% for article in articles %}
                 <article class="post-preview">
-            {% if article.is_pinned %}
-            <div class="post-pin-mark">{{ t('article.pinned') }}</div>
-            {% endif %}
               <div class="post-preview-layout{% if article.cover and article.cover.src %} post-preview-layout--with-cover{% endif %}">
               {% if article.cover and article.cover.src %}
               <a class="post-cover-link" href="{{ article_url(article.id) }}" aria-label="{{ article.title or t('article.untitled') }}">
@@ -32,7 +39,14 @@
               </a>
               {% endif %}
               <div class="post-preview-main">
-              <h2><a href="{{ article_url(article.id) }}">{{ article.title or t('article.untitled') }}</a></h2>
+              <h2><a href="{{ article_url(article.id) }}">{{ article.title or t('article.untitled') }}</a>
+                {% if article.is_pinned %}
+                <svg class="home-pin" viewBox="0 0 24 24" role="img" aria-label="{{ t('article.pinned') }}">
+                  <title>{{ t('article.pinned') }}</title>
+                  <path d="M6 3h12M8 3v7l-4 4v1h16v-1l-4-4V3M12 15v7"/>
+                </svg>
+                {% endif %}
+              </h2>
                     <p class="post-meta">
                         {{ article.date|date_i18n }}
                         {% if article.tags %}
@@ -51,11 +65,13 @@
                 </article>
                 <hr>
             {% endfor %}
-           <div class="text-right">
+            {% if not notes %}
+            <div class="text-right">
             <a class="view-all-link" href="{{ posts_url }}">
                 >>> {{ t('home.view_all_articles') }}
             </a>
             </div>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

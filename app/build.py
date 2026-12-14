@@ -127,7 +127,7 @@ def build_static_site(cfg, skip_assets: bool = False):
         get_site_config,
         load_article_content_by_slug,
         load_article_metadata,
-        latest_note,
+        recent_notes,
         load_section,
     )
 
@@ -154,7 +154,7 @@ def build_static_site(cfg, skip_assets: bool = False):
         _write_html(
             site_dir,
             "index.html",
-            render_template("index.html", articles=articles[:5], note=latest_note()),
+            render_template("index.html", articles=articles[:5], notes=recent_notes()),
         )
         _write_html(
             site_dir,

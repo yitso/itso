@@ -6,7 +6,7 @@ Write each note in a Markdown file named `YYYY-MM-DD-HHMM.md` using local time, 
 
 Write the About body in Markdown without front matter. The page uses the homepage profile when enabled. Rebuild after editing content for static deployments.
 
-The homepage previews the newest nonempty note and links to its timestamp. An empty or disabled notes section takes no space on the homepage.
+The homepage previews the two newest nonempty notes and links each preview to its entry on /notes/. An empty or disabled notes section takes no space on the homepage.
 
 ## Discussion links
 
