@@ -5,6 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{% endblock %} ｜ {{ site.title }}</title>
     <script>
+      // Register before the page renders so links work while the main bundle loads.
+      document.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+            event.metaKey || event.shiftKey || event.altKey) return;
+
+        const link = event.target.closest('a[href], area[href]');
+        if (!link || link.hasAttribute('download')) return;
+
+        let url;
+        try {
+          url = new URL(link.getAttribute('href'), document.baseURI);
+        } catch {
+          return;
+        }
+        if (!['http:', 'https:'].includes(url.protocol) || url.origin === location.origin) return;
+
+        event.preventDefault();
+        window.open(url.href, '_blank', 'popup,noopener,noreferrer');
+      });
+    </script>
+    <script>
       (function () {
         var STORAGE_KEY = 'itso-color-mode';
         var root = document.documentElement;
