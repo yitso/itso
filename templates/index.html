@@ -3,52 +3,23 @@
 {% block title %}{{ t('home.title') }}{% endblock %}
 
 {% block content %}
-  {% if profile.enabled %}
-  <div class="home-profile">
-    <div class="row">
-      <div class="col-md-3 text-center">
-        {% if profile.avatar.show %}
-          <img class="profile-avatar img-responsive img-circle center-block"
-                src="{{ site_url(profile.avatar.src) }}"
-               alt="{{ profile.avatar.alt }}">
-        {% endif %}
-      </div>
-
-      <div class="col-md-9">
-        <h1 class="profile-name">{{ profile.name }}</h1>
-        {% if profile.tagline %}
-          <p class="profile-tagline">{{ profile.tagline }}</p>
-        {% endif %}
-
-        <div class="profile-socials">
-          {% for s in profile.social %}
-            {% if s.show %}
-              <span class="social-link social-link--{{ s.name|lower|replace(' ', '-') }}" title="{{ s.name }}">
-                {% if s.url %}
-                  <a class="social-anchor" href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.name }}">
-                    <img class="social-icon" src="{{ site_url(s.icon) }}" alt="{{ s.name }}">
-                  </a>
-                {% else %}
-                  <button class="social-trigger" type="button" aria-label="{{ s.name }}"
-                          {% if s.img %} onclick="toggleQR(this)" {% endif %}>
-                    <img class="social-icon" src="{{ site_url(s.icon) }}" alt="{{ s.name }}">
-                  </button>
-                {% endif %}
-
-                {% if s.img %}
-                  <img class="social-qr" src="{{ site_url(s.img) }}" alt="{{ s.name }} {{ t('common.qr_code') }}">
-                {% endif %}
-              </span>
-            {% endif %}
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-  </div>
-  <hr>
-  {% endif %}
+  {% include "_profile.html" %}
+  {% if profile.enabled %}<hr>{% endif %}
     <div class="row">
         <div class="col-md-8 col-md-offset-2">
+            {% if note %}
+            <section class="latest-note">
+              <div class="latest-note-meta">
+                <h2>{{ t('home.latest_note') }}</h2>
+                <time datetime="{{ note.date.isoformat() }}">{{ note.date|date_i18n }}</time>
+                <a href="{{ page_url('/notes/') }}">{{ t('home.all_notes') }} →</a>
+              </div>
+              <a class="latest-note-text" href="{{ page_url('/notes/') }}#note-{{ note.id }}">
+                {{ (note.body|striptags|trim or t('home.photo'))|truncate(160, true, '…') }}
+              </a>
+              {% include "_note_discussion.html" %}
+            </section>
+            {% endif %}
             {% for article in articles %}
                 <article class="post-preview">
             {% if article.is_pinned %}

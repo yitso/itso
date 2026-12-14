@@ -36,6 +36,11 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ site_url(site.icon) }}">
     {% endif %}
     <link href="{{ asset_url('itso/dist/lib/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    {% if theme and theme.id == 'folio' %}
+    <link rel="stylesheet" href="{{ site_url('/' ~ vite_dist_path ~ '/' ~ vite_manifest['frontend/folio-fonts.css'].file) }}">
+    {% else %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+    {% endif %}
     {% for css in vite_manifest['frontend/main.js'].get('css', []) %}
     <link rel="stylesheet" href="{{ site_url('/' ~ vite_dist_path ~ '/' ~ css) }}">
     {% endfor %}
@@ -103,7 +108,7 @@
     {% endif %}
     {% block structured_data %}{% endblock %}
 </head>
-<body data-theme="{{ theme.id if theme else 'default' }}">
+<body data-theme="{{ theme.id }}">
     <div class="site-bg"></div>
     <div class="site-noise"></div>
     <nav class="navbar navbar-default navbar-fixed-top">
@@ -135,7 +140,9 @@
                 <ul class="nav navbar-nav navbar-right">
                   <li><a href="{{ home_url }}">{{ t('navbar.home') }}</a></li>
                   <li><a href="{{ posts_url }}">{{ t('navbar.all_articles') }}</a></li>
+                  {% if 'notes' in sections %}<li><a href="{{ page_url('/notes/') }}">{{ t('navbar.notes') }}</a></li>{% endif %}
                   <li><a href="{{ page_url('/tags/') }}">{{ t('navbar.tags') }}</a></li>
+                  {% if 'about' in sections %}<li><a href="{{ page_url('/about/') }}">{{ t('navbar.about') }}</a></li>{% endif %}
                 </ul>
             </div>
         </div>

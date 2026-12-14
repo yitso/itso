@@ -8,17 +8,18 @@ import unicodedata
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Dict, List, Optional
 
 import markdown
 import yaml
-from flask import abort, current_app
+from flask import abort, current_app, has_app_context
 
 
 META_SPLIT = "---"
 ARTICLE_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 THEME_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-DEFAULT_THEME_ID = "default"
+DEFAULT_THEME_ID = "folio"
 
 # Match inline/block math like $...$ or $$...$$ (ignore escaped $)
 MATH_PATTERN = re.compile(r"(?<!\\)(\${1,2})(.*?)(?<!\\)\1", re.DOTALL)
@@ -616,12 +617,18 @@ def process_markdown(text: str) -> str:
     for i, code in enumerate(code_blocks):
         text = text.replace(f"@@CODE_BLOCK_{i}@@", code)
 
-    return markdown.markdown(
+    html = markdown.markdown(
         text,
         escape=True,
         extensions=["fenced_code", "tables", "sane_lists"],
         output_format="html5",
     )
+    # Markdown image URLs bypass the site_url helper used in templates.
+    base = current_app.config.get("SITE_BASE", "/").rstrip("/") if has_app_context() else ""
+    if base:
+        html = re.sub(r"""(<img\b[^>]*?\ssrc=["'])(/static/)""",
+                      lambda match: match[1] + base + match[2], html)
+    return html
 
 
 def get_all_tags() -> List[dict]:
@@ -642,3 +649,76 @@ def get_articles_by_tag(tag_slug: str) -> List[dict]:
         a for a in load_article_metadata()
         if any(slugify_tag(t) == tag_slug for t in a.get("tags", []))
     ]
+
+
+def article_neighbors(articles):
+    """Map IDs to older and newer posts, independent of pin order."""
+    ordered = sorted(articles, key=lambda item: (item["date"], item["id"]))
+    return {
+        article["id"]: (
+            ordered[i - 1] if i else None,
+            ordered[i + 1] if i + 1 < len(ordered) else None,
+        )
+        for i, article in enumerate(ordered)
+    }
+
+
+def _note_content(text: str, file: Path):
+    # Leave Markdown rules alone unless the opening block declares discussion links.
+    match = re.match(r"\A---[ \t]*\n(.*?)^---[ \t]*(?:\n|$)", text, re.M | re.S)
+    if not match or not re.search(r"^(x|linkedin):", match[1], re.M):
+        return text, {}
+    metadata = _parse_metadata_block(match[1])
+    patterns = {
+        "x": ({"x.com", "twitter.com"}, r"/(?:[\w]+/status|i/web/status)/\d+/?"),
+        "linkedin": ({"linkedin.com"}, r"/(?:posts/[^/]+|feed/update/urn:li:(?:activity|share|ugcPost):\d+)/?"),
+    }
+    links = {}
+    for platform, (hosts, pattern) in patterns.items():
+        url = str(metadata.get(platform) or "").strip()
+        if not url:
+            continue
+        parsed = urlsplit(url)
+        host = parsed.netloc.lower().removeprefix("www.")
+        if parsed.scheme != "https" or host not in hosts or not re.fullmatch(pattern, parsed.path):
+            raise ValueError(f"{file}: expected a {platform} post URL")
+        links[platform] = url
+    return text[match.end():].strip(), links
+
+
+def load_section(section: str, *, latest_only: bool = False) -> dict:
+    """Read optional standalone content outside the article index."""
+    source = get_site_config().get(section)
+    if section not in ("notes", "about") or not source:
+        abort(404)
+    path = Path(current_app.config.get("CONTENT_ROOT", ".")) / source
+    if section == "about":
+        return {"bio": process_markdown(path.read_text(encoding="utf-8"))}
+
+    if not path.is_dir():
+        raise ValueError(f"Missing notes directory: {path}")
+    notes = []
+    for file in sorted(path.glob("*.md"), reverse=True):
+        if file.name.startswith("."):
+            continue
+        try:
+            stamp = datetime.strptime(file.stem, "%Y-%m-%d-%H%M")
+        except ValueError as exc:
+            raise ValueError(f"Expected YYYY-MM-DD-HHMM.md: {file}") from exc
+        body, links = _note_content(file.read_text(encoding="utf-8").strip(), file)
+        if body:
+            notes.append({
+                "id": file.stem,
+                "date": stamp,
+                "body": process_markdown(body),
+                "discussion": links,
+            })
+            if latest_only:
+                break
+    return {"notes": notes}
+
+
+def latest_note():
+    if not get_site_config().get("notes"):
+        return None
+    return next(iter(load_section("notes", latest_only=True)["notes"]), None)

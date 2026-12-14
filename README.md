@@ -82,6 +82,18 @@ When `base_url` is configured, static builds generate:
 
 Pages also expose canonical links, Open Graph/Twitter metadata, feed autodiscovery, a site-level `WebSite` JSON-LD object, and article-level `BlogPosting` structured data. Article cover images are preferred for social previews; the configured profile avatar is used as the site-level fallback.
 
+## Folio
+
+After installing dependencies, run `npm run build:assets` and
+`python -m app.build --static --skip-assets --site-config configs/folio.json`.
+The Folio example uses self-hosted fonts, a monochrome reading layout, and
+[optional Notes and About pages](docs/notes-about.md). To use the theme with
+existing content, set `theme.id` to `folio` and rebuild the frontend assets.
+Folio is the default for new sites and the bundled example. Existing sites with
+`theme.id` set to `default` keep the original theme. Remove that setting to switch to Folio.
+
+Run `python -m unittest discover -s tests` after building the assets.
+
 ## Theme Configuration (Pluggable)
 
 Theme selection is configuration-driven and fixed at build/runtime startup.
@@ -90,20 +102,20 @@ Theme selection is configuration-driven and fixed at build/runtime startup.
 
 ```json
 "theme": {
-	"id": "default"
+	"id": "folio"
 }
 ```
 
 2. Define design tokens in `themes/<theme-id>.json`.
 3. Optionally add theme extension CSS at `static/itso/themes/<theme-id>.css`.
 
-The system automatically falls back to `themes/default.json` when a configured theme id is missing or invalid.
+The system automatically falls back to `themes/folio.json` when a configured theme id is missing or invalid.
 
 Optional token overrides can be added per site config:
 
 ```json
 "theme": {
-	"id": "default",
+	"id": "folio",
 	"overrides": {
 		"accent": "#7cf6cf"
 	}

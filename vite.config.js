@@ -19,6 +19,7 @@ export default defineConfig({
     manifest: true,
     rollupOptions: {
       input: {
+        folioFonts: resolve(__dirname, 'frontend/folio-fonts.css'),
         main: resolve(__dirname, 'frontend/main.js')
       },
       output: {
@@ -31,6 +32,11 @@ export default defineConfig({
   plugins: [
     viteStaticCopy({
       targets: [
+        ...['inter', 'source-serif-4', 'noto-sans-sc', 'jetbrains-mono'].map(font => ({
+          src: `node_modules/@fontsource-variable/${font}/LICENSE`,
+          dest: `licenses/${font}`
+        })),
+        { src: 'node_modules/@fontsource/noto-serif-sc/LICENSE', dest: 'licenses/noto-serif-sc' },
         // jQuery
         { src: 'node_modules/jquery/dist/jquery.min.js', dest: 'lib/jquery' },
         // Bootstrap

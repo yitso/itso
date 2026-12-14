@@ -121,11 +121,14 @@ def _write_build_manifest(site_dir: Path, cfg, article_count: int):
 def build_static_site(cfg, skip_assets: bool = False):
     from app import create_app
     from app.services.content import (
+        article_neighbors,
         get_all_tags,
         get_articles_by_tag,
         get_site_config,
         load_article_content_by_slug,
         load_article_metadata,
+        latest_note,
+        load_section,
     )
 
     if not skip_assets:
@@ -151,7 +154,7 @@ def build_static_site(cfg, skip_assets: bool = False):
         _write_html(
             site_dir,
             "index.html",
-            render_template("index.html", articles=articles[:5]),
+            render_template("index.html", articles=articles[:5], note=latest_note()),
         )
         _write_html(
             site_dir,
@@ -159,6 +162,12 @@ def build_static_site(cfg, skip_assets: bool = False):
             render_template("list.html", articles=articles),
         )
 
+        for section in ("notes", "about"):
+            if get_site_config().get(section):
+                html = render_template(f"{section}.html", **load_section(section))
+                _write_html(site_dir, f"{section}/index.html", html)
+
+        neighbors = article_neighbors(articles)
         for item in articles:
             article = load_article_content_by_slug(item["slug"])
             if article is None:
@@ -170,7 +179,12 @@ def build_static_site(cfg, skip_assets: bool = False):
             _write_html(
                 site_dir,
                 f"posts/{item['id']}/index.html",
-                render_template("detail.html", article=article),
+                render_template(
+                    "detail.html",
+                    article=article,
+                    previous_article=neighbors[item["id"]][0],
+                    next_article=neighbors[item["id"]][1],
+                ),
             )
 
         _write_html(site_dir, "404.html", render_template("404.html"))

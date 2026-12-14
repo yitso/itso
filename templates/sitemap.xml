@@ -10,6 +10,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  {% for section in sections %}
+  <url><loc>{{ canonical_url(page_url('/' ~ section ~ '/')) }}</loc></url>
+  {% endfor %}
   {% if tags %}
   <url>
     <loc>{{ canonical_url(page_url('/tags/')) }}</loc>

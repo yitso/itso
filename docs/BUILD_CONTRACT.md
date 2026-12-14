@@ -29,7 +29,7 @@ Config requirements (`site config` JSON):
 Theme files:
 
 - Theme definitions directory defaults to `themes/` (override with `THEMES_DIR` or `--themes-dir`).
-- Missing/invalid theme id falls back to `themes/default.json`.
+- Missing/invalid theme id falls back to `themes/folio.json`.
 - Optional extra theme stylesheet can be provided at `static/itso/themes/<id>.css`.
 
 ## Article Front Matter
