@@ -17,6 +17,9 @@ class PagesDemoTest(unittest.TestCase):
             self.assertIn(f'href="/itso/{section}/"', home)
             self.assertEqual(client.get(f"/{section}/").status_code, 200)
         self.assertIn('href="/itso/notes/#note-', home)
+        for page in (home, client.get("/notes/").get_data(as_text=True)):
+            self.assertIn('href="https://x.com/', page)
+            self.assertIn('href="https://www.linkedin.com/', page)
 
 
 class FolioTest(unittest.TestCase):
