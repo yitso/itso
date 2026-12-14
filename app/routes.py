@@ -5,40 +5,32 @@ from flask import Response, abort, redirect, render_template, url_for
 from werkzeug.exceptions import NotFound
 
 from app.services.content import (
+    article_neighbors,
     get_all_tags,
     get_articles_by_tag,
     get_site_config,
     load_article_content,
     load_article_content_by_slug,
     load_article_metadata,
+    latest_note,
+    load_section,
     slugify_tag,
 )
-
-
-def _get_article_neighbors(article_id):
-    """Return the older (previous) and newer (next) articles by publish date."""
-    articles = sorted(
-        load_article_metadata(),
-        key=lambda item: (item["date"], item["id"]),
-        reverse=True,
-    )
-
-    for index, article in enumerate(articles):
-        if article["id"] != article_id:
-            continue
-
-        previous_article = articles[index + 1] if index + 1 < len(articles) else None
-        next_article = articles[index - 1] if index > 0 else None
-        return previous_article, next_article
-
-    return None, None
 
 
 def register_routes(app):
     @app.route("/", strict_slashes=False)
     def index():
         articles = load_article_metadata()[:5]
-        return render_template("index.html", articles=articles)
+        return render_template("index.html", articles=articles, note=latest_note())
+
+    @app.route("/notes/", strict_slashes=False)
+    def notes():
+        return render_template("notes.html", **load_section("notes"))
+
+    @app.route("/about/", strict_slashes=False)
+    def about():
+        return render_template("about.html", **load_section("about"))
 
     @app.route("/posts", strict_slashes=False)
     @app.route("/posts/", strict_slashes=False)
@@ -50,7 +42,7 @@ def register_routes(app):
     def article_detail(article_ref):
         try:
             article = load_article_content(article_ref)
-            previous_article, next_article = _get_article_neighbors(article["id"])
+            previous_article, next_article = article_neighbors(load_article_metadata())[article["id"]]
             return render_template(
                 "detail.html",
                 article=article,

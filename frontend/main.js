@@ -1,3 +1,4 @@
+import { enableFolioZoom, setupFolioContents } from "./folio.js"
 
 import './style.css';
 import './article-reading.css';
@@ -199,6 +200,7 @@ function setupArticleReading() {
     tocLinks[headingId] = link
   }
 
+  if (document.body.dataset.theme === "folio") setupFolioContents(toc, tocList)
   toc.removeAttribute('hidden')
   layout.classList.add('has-toc')
 
@@ -283,7 +285,11 @@ $(function () {
   })
 
   ;(async () => {
-    await mermaid.run({ querySelector: '.mermaid' })
+    try {
+      await mermaid.run({ querySelector: '.mermaid' })
+    } finally {
+      if (document.body.dataset.theme === 'folio') enableFolioZoom()
+    }
   })()
 
   $(document).on('click', function (evt) {

@@ -82,6 +82,17 @@ When `base_url` is configured, static builds generate:
 
 Pages also expose canonical links, Open Graph/Twitter metadata, feed autodiscovery, a site-level `WebSite` JSON-LD object, and article-level `BlogPosting` structured data. Article cover images are preferred for social previews; the configured profile avatar is used as the site-level fallback.
 
+## Folio
+
+After installing dependencies, run `npm run build:assets` and
+`python -m app.build --static --skip-assets --site-config configs/folio.json`.
+The Folio example uses self-hosted fonts, a monochrome reading layout, and
+[optional Notes and About pages](docs/notes-about.md). To use the theme with
+existing content, set `theme.id` to `folio` and rebuild the frontend assets.
+The default example still uses the original theme.
+
+Run `python -m unittest discover -s tests` after building the assets.
+
 ## Theme Configuration (Pluggable)
 
 Theme selection is configuration-driven and fixed at build/runtime startup.

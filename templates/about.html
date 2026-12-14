@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ t('navbar.about') }}{% endblock %}
+{% block canonical_link %}
+{% set url = canonical_url(page_url('/about/')) %}
+{% if url %}<link rel="canonical" href="{{ url }}">{% endif %}
+{% endblock %}
+{% block content %}
+{% include "_profile.html" %}
+{% if not profile.enabled %}<h1 class="section-title">{{ t('navbar.about') }}</h1>{% endif %}
+<div class="post-content about" id="post-content">{{ bio|safe }}</div>
+{% endblock %}

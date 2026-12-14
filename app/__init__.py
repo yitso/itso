@@ -119,6 +119,7 @@ def create_app():
             return page_url(f"/tags/{slugify_tag(tag)}/")
 
         return dict(
+            sections=[key for key in ("notes", "about") if site_cfg.get(key)],
             site=site,
             theme=theme,
             profile=profile,

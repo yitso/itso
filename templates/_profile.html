@@ -1,0 +1,43 @@
+  {% if profile.enabled %}
+  <div class="home-profile">
+    <div class="row">
+      <div class="col-md-3 text-center">
+        {% if profile.avatar.show %}
+          <img class="profile-avatar img-responsive img-circle center-block"
+                src="{{ site_url(profile.avatar.src) }}"
+               alt="{{ profile.avatar.alt }}">
+        {% endif %}
+      </div>
+
+      <div class="col-md-9">
+        <h1 class="profile-name">{{ profile.name }}</h1>
+        {% if profile.tagline %}
+          <p class="profile-tagline">{{ profile.tagline }}</p>
+        {% endif %}
+
+        <div class="profile-socials">
+          {% for s in profile.social %}
+            {% if s.show %}
+              <span class="social-link social-link--{{ s.name|lower|replace(' ', '-') }}" title="{{ s.name }}">
+                {% if s.url %}
+                  <a class="social-anchor" href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.name }}">
+                    <img class="social-icon" src="{{ site_url(s.icon) }}" alt="{{ s.name }}">
+                  </a>
+                {% else %}
+                  <button class="social-trigger" type="button" aria-label="{{ s.name }}"
+                          {% if s.img %} onclick="toggleQR(this)" {% endif %}>
+                    <img class="social-icon" src="{{ site_url(s.icon) }}" alt="{{ s.name }}">
+                  </button>
+                {% endif %}
+
+                {% if s.img %}
+                  <img class="social-qr" src="{{ site_url(s.img) }}" alt="{{ s.name }} {{ t('common.qr_code') }}">
+                {% endif %}
+              </span>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}

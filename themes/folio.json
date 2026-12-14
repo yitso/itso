@@ -1,0 +1,51 @@
+{
+  "name": "Folio",
+  "tokens": {
+    "bg-main": "#ffffff",
+    "bg-card": "#ffffff",
+    "navbar-bg": "#ffffff",
+    "text-main": "#222222",
+    "text-strong": "#222222",
+    "text-soft": "#666666",
+    "accent": "#222222",
+    "accent-strong": "#222222",
+    "accent-warm": "#222222",
+    "line": "#e6e6e6",
+    "mobile-nav-bg": "var(--bg-main)",
+    "header-divider": "var(--line)",
+    "promo-bg": "transparent",
+    "inline-code-bg": "#8882",
+    "blockquote-bg": "transparent",
+    "table-head-bg": "#8882",
+    "table-zebra-bg": "#8881",
+    "announcement-bg": "transparent",
+    "announcement-text": "var(--text-soft)",
+    "announcement-link": "var(--accent)",
+    "announcement-border": "var(--line)",
+    "text-on-accent": "#ffffff",
+    "tag-bg": "#8882",
+    "tag-border": "var(--line)",
+    "card-border": "var(--line)",
+    "card-border-strong": "var(--text-soft)",
+    "promo-divider": "var(--line)",
+    "promo-pill-border": "var(--line)",
+    "mobile-nav-border": "var(--line)",
+    "mobile-nav-item-border": "var(--line)",
+    "code-block-bg": "#141414"
+  },
+  "modes": {
+    "dark": {
+      "bg-main": "#000000",
+      "bg-card": "#000000",
+      "navbar-bg": "#000000",
+      "text-main": "#eeeeee",
+      "text-strong": "#eeeeee",
+      "text-soft": "#aaaaaa",
+      "accent": "#eeeeee",
+      "accent-strong": "#eeeeee",
+      "accent-warm": "#eeeeee",
+      "line": "#303030",
+      "text-on-accent": "#000000"
+    }
+  }
+}
