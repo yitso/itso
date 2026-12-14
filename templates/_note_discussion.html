@@ -1,7 +1,0 @@
-{% if note.discussion %}
-<div class="note-discussion">
-  {% for platform, href in note.discussion.items() %}
-  <a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ t('notes.discuss_' ~ platform) }} <span aria-hidden="true">↗</span></a>
-  {% endfor %}
-</div>
-{% endif %}

@@ -1,7 +1,0 @@
-<!doctype html>
-<meta charset="utf-8">
-<title>{{ t('navbar.notes') }}</title>
-{% set target = page_url('/thoughts/') %}
-<script>location.replace({{ target|tojson }} + location.search + location.hash)</script>
-<meta http-equiv="refresh" content="0;url={{ target }}">
-<a href="{{ target }}">{{ t('navbar.notes') }}</a>

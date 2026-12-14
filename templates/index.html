@@ -7,20 +7,20 @@
   {% if profile.enabled %}<hr>{% endif %}
     <div class="row">
         <div class="col-md-8 col-md-offset-2">
-            {% if notes %}
-            <section class="home-notes">
+            {% if thoughts %}
+            <section class="home-thoughts">
               <div class="home-heading">
-                <h2>{{ t('navbar.notes') }}</h2>
-                <a href="{{ page_url('/thoughts/') }}">{{ t('home.all_notes') }} →</a>
+                <h2>{{ t('navbar.thoughts') }}</h2>
+                <a href="{{ page_url('/thoughts/') }}">{{ t('home.all_thoughts') }} →</a>
               </div>
-              <ol class="note-timeline">
-                {% for note in notes %}
+              <ol class="thought-timeline">
+                {% for thought in thoughts %}
                 <li>
-                  <time datetime="{{ note.date.isoformat() }}">{{ note.date|date_i18n }} · {{ note.date.strftime('%H:%M') }}</time>
-                  <a class="latest-note-text" href="{{ page_url('/thoughts/') }}#note-{{ note.id }}">
-                    {{ (note.body|striptags|trim or t('home.photo'))|truncate(160, true, '…') }}
+                  <time datetime="{{ thought.date.isoformat() }}">{{ thought.date|date_i18n }} · {{ thought.date.strftime('%H:%M') }}</time>
+                  <a class="latest-thought-text" href="{{ page_url('/thoughts/') }}#thought-{{ thought.id }}">
+                    {{ (thought.body|striptags|trim or t('home.photo'))|truncate(160, true, '…') }}
                   </a>
-                  {% include "_note_discussion.html" %}
+                  {% include "_thought_discussion.html" %}
                 </li>
                 {% endfor %}
               </ol>
@@ -65,7 +65,7 @@
                 </article>
                 <hr>
             {% endfor %}
-            {% if not notes %}
+            {% if not thoughts %}
             <div class="text-right">
             <a class="view-all-link" href="{{ posts_url }}">
                 >>> {{ t('home.view_all_articles') }}

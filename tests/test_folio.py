@@ -9,14 +9,14 @@ from app.services.content import article_neighbors, get_site_config, process_mar
 
 
 class PagesDemoTest(unittest.TestCase):
-    def test_example_navigation_and_latest_note(self):
+    def test_example_navigation_and_latest_thought(self):
         with patch("sys.argv", ["test", "--site-config", "configs/example.json", "--site-base", "/itso/"]):
             client = create_app().test_client()
         home = client.get("/").get_data(as_text=True)
         for section in ("thoughts", "about"):
             self.assertIn(f'href="/itso/{section}/"', home)
             self.assertEqual(client.get(f"/{section}/").status_code, 200)
-        self.assertIn('href="/itso/thoughts/#note-', home)
+        self.assertIn('href="/itso/thoughts/#thought-', home)
         for page in (home, client.get("/thoughts/").get_data(as_text=True)):
             self.assertIn('href="https://x.com/', page)
             self.assertIn('href="https://www.linkedin.com/', page)
@@ -34,8 +34,8 @@ class FolioTest(unittest.TestCase):
         self.config = get_site_config()
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.notes = Path(directory.name)
-        self.config["notes"] = str(self.notes)
+        self.thoughts = Path(directory.name)
+        self.config["thoughts"] = str(self.thoughts)
 
     def page(self, url):
         response = self.client.get(url)
@@ -57,45 +57,40 @@ class FolioTest(unittest.TestCase):
                 self.assertEqual("fonts.googleapis.com" in html, expected == "default")
 
     def test_empty_and_disabled_sections(self):
-        self.assertNotIn("latest-note-text", self.page("/"))
+        self.assertNotIn("latest-thought-text", self.page("/"))
         self.assertIn("No thoughts yet", self.page("/thoughts/"))
-        legacy = self.client.get("/notes/")
-        self.assertEqual(legacy.status_code, 301)
-        self.assertEqual(legacy.location, "/itso/thoughts/")
-        for key in ("notes", "about"):
+        for key in ("thoughts", "about"):
             del self.config[key]
             self.assertEqual(self.client.get(f"/{key}/").status_code, 404)
             self.assertNotIn(f'href="/itso/{key}/"', self.page("/"))
 
-        self.assertEqual(self.client.get("/thoughts/").status_code, 404)
-
-    def test_note_order_and_discussions(self):
-        (self.notes / "2026-01-02-0900.md").write_text("Earlier note")
-        (self.notes / "2026-01-02-1900.md").write_text(" ")
-        note = self.notes / "2026-01-02-1700.md"
+    def test_thought_order_and_discussions(self):
+        (self.thoughts / "2026-01-02-0900.md").write_text("Earlier thought")
+        (self.thoughts / "2026-01-02-1900.md").write_text(" ")
+        thought = self.thoughts / "2026-01-02-1700.md"
         urls = ["https://x.com/example/status/123", "https://www.linkedin.com/feed/update/urn:li:activity:123/"]
-        note.write_text(f"---\nx: {urls[0]}\nlinkedin: {urls[1]}\n---\nLatest **note**")
-        (self.notes / "2026-01-01-0800.md").write_text("Oldest note")
+        thought.write_text(f"---\nx: {urls[0]}\nlinkedin: {urls[1]}\n---\nLatest **thought**")
+        (self.thoughts / "2026-01-01-0800.md").write_text("Oldest thought")
         home = self.page("/")
-        notes = self.page("/thoughts/")
+        thoughts = self.page("/thoughts/")
         self.assertIn(">Thoughts</h2>", home)
         self.assertIn("All thoughts", home)
-        self.assertIn(">Thoughts</h1>", notes)
+        self.assertIn(">Thoughts</h1>", thoughts)
         self.assertLess(home.index("17:00"), home.index("09:00"))
-        self.assertIn("Earlier note", home)
-        self.assertNotIn("Oldest note", home)
-        self.assertIn("Oldest note", notes)
-        self.assertIn("/itso/thoughts/#note-2026-01-02-1700", home)
-        self.assertLess(notes.index("Latest"), notes.index("Earlier note"))
-        for page in (home, notes):
+        self.assertIn("Earlier thought", home)
+        self.assertNotIn("Oldest thought", home)
+        self.assertIn("Oldest thought", thoughts)
+        self.assertIn("/itso/thoughts/#thought-2026-01-02-1700", home)
+        self.assertLess(thoughts.index("Latest"), thoughts.index("Earlier thought"))
+        for page in (home, thoughts):
             for url in urls:
                 self.assertEqual(page.count(f'href="{url}"'), 1)
-        note.write_text("---\nx: https://x.com.invalid/demo/status/123\n---\nTest")
+        thought.write_text("---\nx: https://x.com.invalid/demo/status/123\n---\nTest")
         with self.assertRaises(ValueError):
             self.page("/thoughts/")
 
     def test_photo_and_prefix(self):
-        (self.notes / "2026-01-01-1200.md").write_text("![Photo](/static/photo.jpg)")
+        (self.thoughts / "2026-01-01-1200.md").write_text("![Photo](/static/photo.jpg)")
         self.assertIn("View photo", self.page("/"))
         self.assertIn('src="/itso/static/photo.jpg"', self.page("/thoughts/"))
         self.assertIn('src="/itso/static/itso/img/', self.page("/posts/welcome-itso/"))

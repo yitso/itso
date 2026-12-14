@@ -161,7 +161,7 @@
                 <ul class="nav navbar-nav navbar-right">
                   <li><a href="{{ home_url }}">{{ t('navbar.home') }}</a></li>
                   <li><a href="{{ posts_url }}">{{ t('navbar.all_articles') }}</a></li>
-                  {% if 'thoughts' in sections %}<li><a href="{{ page_url('/thoughts/') }}">{{ t('navbar.notes') }}</a></li>{% endif %}
+                  {% if 'thoughts' in sections %}<li><a href="{{ page_url('/thoughts/') }}">{{ t('navbar.thoughts') }}</a></li>{% endif %}
                   <li><a href="{{ page_url('/tags/') }}">{{ t('navbar.tags') }}</a></li>
                   {% if 'about' in sections %}<li><a href="{{ page_url('/about/') }}">{{ t('navbar.about') }}</a></li>{% endif %}
                 </ul>
@@ -170,7 +170,7 @@
     </nav>
 
     {% if announcement and announcement.enabled %}
-    <div class="site-announcement" role="note">
+    <div class="site-announcement" role="thought">
       <div class="announcement-inner">
         <span class="announcement-text">{{ announcement.text }}</span>
         {% if announcement.link and announcement.link.url %}

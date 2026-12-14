@@ -1,12 +1,12 @@
 {
-  "notes.discuss_x": "在 X 讨论",
-  "notes.discuss_linkedin": "在 LinkedIn 讨论",
-  "home.all_notes": "全部随想",
+  "thoughts.discuss_x": "在 X 讨论",
+  "thoughts.discuss_linkedin": "在 LinkedIn 讨论",
+  "home.all_thoughts": "全部随想",
   "home.photo": "查看图片",
 
-  "navbar.notes": "随想",
+  "navbar.thoughts": "随想",
   "navbar.about": "关于",
-  "notes.empty": "暂时还没有随想。",
+  "thoughts.empty": "暂时还没有随想。",
   "home.title": "首页",
   "home.view_all_articles": "查看所有文章",
   "navbar.home": "首页",

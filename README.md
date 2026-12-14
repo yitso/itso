@@ -87,7 +87,7 @@ Pages also expose canonical links, Open Graph/Twitter metadata, feed autodiscove
 After installing dependencies, run `npm run build:assets` and
 `python -m app.build --static --skip-assets --site-config configs/folio.json`.
 The Folio example uses self-hosted fonts, a monochrome reading layout, and
-[optional Thoughts and About pages](docs/notes-about.md). To use the theme with
+[optional Thoughts and About pages](docs/thoughts-about.md). To use the theme with
 existing content, set `theme.id` to `folio` and rebuild the frontend assets.
 Folio is the default for new sites and the bundled example. Existing sites with
 `theme.id` set to `default` keep the original theme. Remove that setting to switch to Folio.

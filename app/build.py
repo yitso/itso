@@ -127,8 +127,7 @@ def build_static_site(cfg, skip_assets: bool = False):
         get_site_config,
         load_article_content_by_slug,
         load_article_metadata,
-        recent_notes,
-        SECTION_SLUGS,
+        recent_thoughts,
         load_section,
     )
 
@@ -155,7 +154,7 @@ def build_static_site(cfg, skip_assets: bool = False):
         _write_html(
             site_dir,
             "index.html",
-            render_template("index.html", articles=articles[:5], notes=recent_notes()),
+            render_template("index.html", articles=articles[:5], thoughts=recent_thoughts()),
         )
         _write_html(
             site_dir,
@@ -163,12 +162,10 @@ def build_static_site(cfg, skip_assets: bool = False):
             render_template("list.html", articles=articles),
         )
 
-        for section, slug in SECTION_SLUGS.items():
+        for section in ("thoughts", "about"):
             if get_site_config().get(section):
                 html = render_template(f"{section}.html", **load_section(section))
-                _write_html(site_dir, f"{slug}/index.html", html)
-                if section == "notes":
-                    _write_html(site_dir, "notes/index.html", render_template("notes_redirect.html"))
+                _write_html(site_dir, f"{section}/index.html", html)
 
         neighbors = article_neighbors(articles)
         for item in articles:

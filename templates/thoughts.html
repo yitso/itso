@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ t('navbar.thoughts') }}{% endblock %}
+{% block canonical_link %}
+{% set url = canonical_url(page_url('/thoughts/')) %}
+{% if url %}<link rel="canonical" href="{{ url }}">{% endif %}
+{% endblock %}
+{% block content %}
+<h1 class="section-title">{{ t('navbar.thoughts') }}</h1>
+<div class="post-content thoughts" id="post-content">
+  {% for thought in thoughts %}
+  <article id="thought-{{ thought.id }}">
+    <a class="thought-stamp" href="#thought-{{ thought.id }}"><time datetime="{{ thought.date.isoformat() }}">{{ thought.date|date_i18n }} · {{ thought.date.strftime('%H:%M') }}</time></a>
+    {{ thought.body|safe }}
+    {% include "_thought_discussion.html" %}
+  </article>
+  {% else %}
+  <p>{{ t('thoughts.empty') }}</p>
+  {% endfor %}
+</div>
+{% endblock %}

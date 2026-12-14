@@ -12,7 +12,7 @@ from app.services.content import (
     load_article_content,
     load_article_content_by_slug,
     load_article_metadata,
-    recent_notes,
+    recent_thoughts,
     load_section,
     slugify_tag,
 )
@@ -22,17 +22,11 @@ def register_routes(app):
     @app.route("/", strict_slashes=False)
     def index():
         articles = load_article_metadata()[:5]
-        return render_template("index.html", articles=articles, notes=recent_notes())
-
-    @app.route("/notes/", strict_slashes=False)
-    def legacy_notes():
-        if not get_site_config().get("notes"):
-            abort(404)
-        return redirect(app.config["SITE_BASE"] + "thoughts/", code=301)
+        return render_template("index.html", articles=articles, thoughts=recent_thoughts())
 
     @app.route("/thoughts/", strict_slashes=False)
     def thoughts():
-        return render_template("notes.html", **load_section("notes"))
+        return render_template("thoughts.html", **load_section("thoughts"))
 
     @app.route("/about/", strict_slashes=False)
     def about():

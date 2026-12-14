@@ -663,7 +663,7 @@ def article_neighbors(articles):
     }
 
 
-def _note_content(text: str, file: Path):
+def _thought_content(text: str, file: Path):
     # Leave Markdown rules alone unless the opening block declares discussion links.
     match = re.match(r"\A---[ \t]*\n(.*?)^---[ \t]*(?:\n|$)", text, re.M | re.S)
     if not match or not re.search(r"^(x|linkedin):", match[1], re.M):
@@ -686,21 +686,18 @@ def _note_content(text: str, file: Path):
     return text[match.end():].strip(), links
 
 
-SECTION_SLUGS = {"notes": "thoughts", "about": "about"}
-
-
 def load_section(section: str, *, limit: int = None) -> dict:
     """Read optional standalone content outside the article index."""
     source = get_site_config().get(section)
-    if section not in SECTION_SLUGS or not source:
+    if section not in ("thoughts", "about") or not source:
         abort(404)
     path = Path(current_app.config.get("CONTENT_ROOT", ".")) / source
     if section == "about":
         return {"bio": process_markdown(path.read_text(encoding="utf-8"))}
 
     if not path.is_dir():
-        raise ValueError(f"Missing notes directory: {path}")
-    notes = []
+        raise ValueError(f"Missing thoughts directory: {path}")
+    thoughts = []
     for file in sorted(path.glob("*.md"), reverse=True):
         if file.name.startswith("."):
             continue
@@ -708,20 +705,20 @@ def load_section(section: str, *, limit: int = None) -> dict:
             stamp = datetime.strptime(file.stem, "%Y-%m-%d-%H%M")
         except ValueError as exc:
             raise ValueError(f"Expected YYYY-MM-DD-HHMM.md: {file}") from exc
-        body, links = _note_content(file.read_text(encoding="utf-8").strip(), file)
+        body, links = _thought_content(file.read_text(encoding="utf-8").strip(), file)
         if body:
-            notes.append({
+            thoughts.append({
                 "id": file.stem,
                 "date": stamp,
                 "body": process_markdown(body),
                 "discussion": links,
             })
-            if len(notes) == limit:
+            if len(thoughts) == limit:
                 break
-    return {"notes": notes}
+    return {"thoughts": thoughts}
 
 
-def recent_notes():
-    if not get_site_config().get("notes"):
+def recent_thoughts():
+    if not get_site_config().get("thoughts"):
         return []
-    return load_section("notes", limit=2)["notes"]
+    return load_section("thoughts", limit=2)["thoughts"]

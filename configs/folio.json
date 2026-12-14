@@ -5,7 +5,7 @@
   "theme": {
     "id": "folio"
   },
-  "notes": "content/notes",
+  "thoughts": "content/thoughts",
   "about": "content/about.md",
   "posts": "content/example-posts",
   "pinned_post_ids": [
