@@ -58,7 +58,7 @@ class FolioTest(unittest.TestCase):
 
     def test_empty_and_disabled_sections(self):
         self.assertNotIn("latest-note-text", self.page("/"))
-        self.assertIn("No notes yet", self.page("/notes/"))
+        self.assertIn("No thoughts yet", self.page("/notes/"))
         for key in ("notes", "about"):
             del self.config[key]
             self.assertEqual(self.client.get(f"/{key}/").status_code, 404)
@@ -73,6 +73,9 @@ class FolioTest(unittest.TestCase):
         (self.notes / "2026-01-01-0800.md").write_text("Oldest note")
         home = self.page("/")
         notes = self.page("/notes/")
+        self.assertIn(">Thoughts</h2>", home)
+        self.assertIn("All thoughts", home)
+        self.assertIn(">Thoughts</h1>", notes)
         self.assertLess(home.index("17:00"), home.index("09:00"))
         self.assertIn("Earlier note", home)
         self.assertNotIn("Oldest note", home)
