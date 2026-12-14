@@ -1095,6 +1095,10 @@ body {
 }
 /* ── Announcement Banner ─────────────────────────────────────────────────── */
 
+body:has(> .site-announcement) {
+  padding-top: 66px; /* Match the fixed navbar. */
+}
+
 .site-announcement {
   display: flex;
   justify-content: center;
@@ -1108,6 +1112,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.35em;
+  text-align: center;
   width: 100%;
   max-width: 780px;
   padding: 12px 0;
@@ -1129,6 +1134,18 @@ body {
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
   flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .announcement-inner {
+    flex-direction: column;
+    gap: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .announcement-sep {
+    display: none;
+  }
 }
 
 .announcement-link:hover {
