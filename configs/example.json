@@ -5,6 +5,8 @@
   "theme": {
     "id": "folio"
   },
+  "notes": "content/notes",
+  "about": "content/about.md",
   "posts": "content/example-posts",
   "pinned_post_ids": [
     "welcome-itso"
