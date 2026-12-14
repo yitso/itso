@@ -129,10 +129,6 @@ body {
 .notes, .about { overflow-wrap: anywhere; }
 .about { border-top: 1px solid var(--line); padding-top: 24px; }
 
-.latest-note { padding: 14px 0 16px; border-top: 1px solid var(--line); }
-.latest-note-meta { display: flex; align-items: baseline; gap: 10px; color: var(--text-soft); font-size: 13px; }
-.latest-note-meta h2 { font: 650 14px/1.5 var(--sans); margin: 0; color: var(--text-main); }
-.latest-note-meta a { margin-left: auto; color: inherit; }
 .latest-note-text {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   overflow: hidden; overflow-wrap: anywhere; margin-top: 5px;

@@ -686,7 +686,7 @@ def _note_content(text: str, file: Path):
     return text[match.end():].strip(), links
 
 
-def load_section(section: str, *, latest_only: bool = False) -> dict:
+def load_section(section: str, *, limit: int = None) -> dict:
     """Read optional standalone content outside the article index."""
     source = get_site_config().get(section)
     if section not in ("notes", "about") or not source:
@@ -713,12 +713,12 @@ def load_section(section: str, *, latest_only: bool = False) -> dict:
                 "body": process_markdown(body),
                 "discussion": links,
             })
-            if latest_only:
+            if len(notes) == limit:
                 break
     return {"notes": notes}
 
 
-def latest_note():
+def recent_notes():
     if not get_site_config().get("notes"):
-        return None
-    return next(iter(load_section("notes", latest_only=True)["notes"]), None)
+        return []
+    return load_section("notes", limit=2)["notes"]
