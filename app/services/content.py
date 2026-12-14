@@ -19,7 +19,7 @@ from flask import abort, current_app, has_app_context
 META_SPLIT = "---"
 ARTICLE_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 THEME_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-DEFAULT_THEME_ID = "default"
+DEFAULT_THEME_ID = "folio"
 
 # Match inline/block math like $...$ or $$...$$ (ignore escaped $)
 MATH_PATTERN = re.compile(r"(?<!\\)(\${1,2})(.*?)(?<!\\)\1", re.DOTALL)

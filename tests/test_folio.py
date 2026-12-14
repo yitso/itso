@@ -28,6 +28,20 @@ class FolioTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         return response.get_data(as_text=True)
 
+    def test_default_and_legacy_theme_selection(self):
+        for theme_id, expected in ((None, "folio"), ("missing", "folio"),
+                                   ("../invalid", "folio"), ("default", "default")):
+            with self.subTest(theme_id=theme_id):
+                self.app.config.pop("SITE_THEME", None)
+                if theme_id is None:
+                    self.config.pop("theme", None)
+                else:
+                    self.config["theme"] = {"id": theme_id}
+                html = self.page("/")
+                self.assertIn(f'data-theme="{expected}"', html)
+                self.assertIn(f"/itso/static/itso/themes/{expected}.css", html)
+                self.assertEqual("fonts.googleapis.com" in html, expected == "default")
+
     def test_empty_and_disabled_sections(self):
         self.assertNotIn("latest-note-text", self.page("/"))
         self.assertIn("No notes yet", self.page("/notes/"))
