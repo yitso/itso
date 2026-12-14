@@ -1166,35 +1166,35 @@ body:has(> .site-announcement) {
 }
 
 .home-heading a,
-.note-timeline time {
+.thought-timeline time {
     color: var(--text-soft);
     font-size: 13px;
 }
 
-.note-timeline {
+.thought-timeline {
     margin: 0 0 26px 6px;
     padding: 0;
     list-style: none;
 }
 
-.note-timeline li {
+.thought-timeline li {
     position: relative;
     padding-left: 22px;
     line-height: 20px;
 }
 
-.note-timeline li:not(:last-child) {
+.thought-timeline li:not(:last-child) {
     padding-bottom: 18px;
 }
 
-.note-timeline li:not(:last-child)::before {
+.thought-timeline li:not(:last-child)::before {
     content: "";
     position: absolute;
     inset: 10px auto -10px 0;
     border-left: 1px solid var(--line);
 }
 
-.note-timeline li::after {
+.thought-timeline li::after {
     content: "";
     position: absolute;
     top: 7px;
@@ -1206,7 +1206,7 @@ body:has(> .site-announcement) {
     box-shadow: 0 0 0 4px var(--bg-main);
 }
 
-.latest-note-text {
+.latest-thought-text {
     display: block;
     overflow-wrap: anywhere;
 }

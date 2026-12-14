@@ -1,12 +1,12 @@
 {
-  "notes.discuss_x": "Discuss on X",
-  "notes.discuss_linkedin": "Discuss on LinkedIn",
-  "home.all_notes": "All notes",
+  "thoughts.discuss_x": "Discuss on X",
+  "thoughts.discuss_linkedin": "Discuss on LinkedIn",
+  "home.all_thoughts": "All thoughts",
   "home.photo": "View photo",
 
-  "navbar.notes": "Notes",
+  "navbar.thoughts": "Thoughts",
   "navbar.about": "About",
-  "notes.empty": "No notes yet.",
+  "thoughts.empty": "No thoughts yet.",
   "home.title": "Home",
   "home.view_all_articles": "All posts",
   "navbar.home": "Home",

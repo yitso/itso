@@ -120,30 +120,30 @@ body {
 }
 
 .section-title { font: 750 32px/1.25 var(--sans); margin: 24px 0; }
-.notes article { border-top: 1px solid var(--line); padding: 22px 0; scroll-margin-top: 80px; }
-.notes article > :last-child { margin-bottom: 0; }
-.notes a.note-stamp:not(.heading-anchor) {
+.thoughts article { border-top: 1px solid var(--line); padding: 22px 0; scroll-margin-top: 80px; }
+.thoughts article > :last-child { margin-bottom: 0; }
+.thoughts a.thought-stamp:not(.heading-anchor) {
   display: inline-block; color: var(--text-soft); font: 14px/1.5 var(--sans);
   margin-bottom: 8px; text-decoration: none;
 }
-.notes a.note-stamp:hover time { text-decoration: underline; }
-.notes img { margin: 14px 0 0; max-height: 400px; }
-.notes, .about { overflow-wrap: anywhere; }
+.thoughts a.thought-stamp:hover time { text-decoration: underline; }
+.thoughts img { margin: 14px 0 0; max-height: 400px; }
+.thoughts, .about { overflow-wrap: anywhere; }
 .about { border-top: 1px solid var(--line); padding-top: 24px; }
 
-.latest-note-text {
+.latest-thought-text {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   overflow: hidden; overflow-wrap: anywhere; margin-top: 5px;
   font: 17px/1.65 var(--book); color: var(--text-main);
 }
-.latest-note-text:hover, .latest-note-text:focus { color: inherit; text-underline-offset: .2em; }
+.latest-thought-text:hover, .latest-thought-text:focus { color: inherit; text-underline-offset: .2em; }
 
-.note-discussion { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
-.note-discussion a, .notes .note-discussion a:not(.heading-anchor) {
+.thought-discussion { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
+.thought-discussion a, .thoughts .thought-discussion a:not(.heading-anchor) {
   color: var(--text-soft); font: 13px/2 var(--sans); text-decoration: none;
 }
-.note-discussion a:is(:hover, :focus-visible),
-.notes .note-discussion a:not(.heading-anchor):is(:hover, :focus-visible) {
+.thought-discussion a:is(:hover, :focus-visible),
+.thoughts .thought-discussion a:not(.heading-anchor):is(:hover, :focus-visible) {
   color: var(--text-main); text-decoration: underline;
 }
-.notes article:has(.note-discussion) > p:last-of-type { margin-bottom: 0; }
+.thoughts article:has(.thought-discussion) > p:last-of-type { margin-bottom: 0; }
