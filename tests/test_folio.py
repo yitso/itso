@@ -8,6 +8,17 @@ from app import create_app
 from app.services.content import article_neighbors, get_site_config, process_markdown
 
 
+class PagesDemoTest(unittest.TestCase):
+    def test_example_navigation_and_latest_note(self):
+        with patch("sys.argv", ["test", "--site-config", "configs/example.json", "--site-base", "/itso/"]):
+            client = create_app().test_client()
+        home = client.get("/").get_data(as_text=True)
+        for section in ("notes", "about"):
+            self.assertIn(f'href="/itso/{section}/"', home)
+            self.assertEqual(client.get(f"/{section}/").status_code, 200)
+        self.assertIn('href="/itso/notes/#note-', home)
+
+
 class FolioTest(unittest.TestCase):
     def setUp(self):
         with patch("sys.argv", ["test", "--site-config", "configs/folio.json", "--site-base", "/itso/"]):
