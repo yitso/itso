@@ -11,13 +11,13 @@
             <section class="home-notes">
               <div class="home-heading">
                 <h2>{{ t('navbar.notes') }}</h2>
-                <a href="{{ page_url('/notes/') }}">{{ t('home.all_notes') }} →</a>
+                <a href="{{ page_url('/thoughts/') }}">{{ t('home.all_notes') }} →</a>
               </div>
               <ol class="note-timeline">
                 {% for note in notes %}
                 <li>
                   <time datetime="{{ note.date.isoformat() }}">{{ note.date|date_i18n }} · {{ note.date.strftime('%H:%M') }}</time>
-                  <a class="latest-note-text" href="{{ page_url('/notes/') }}#note-{{ note.id }}">
+                  <a class="latest-note-text" href="{{ page_url('/thoughts/') }}#note-{{ note.id }}">
                     {{ (note.body|striptags|trim or t('home.photo'))|truncate(160, true, '…') }}
                   </a>
                   {% include "_note_discussion.html" %}

@@ -25,7 +25,13 @@ def register_routes(app):
         return render_template("index.html", articles=articles, notes=recent_notes())
 
     @app.route("/notes/", strict_slashes=False)
-    def notes():
+    def legacy_notes():
+        if not get_site_config().get("notes"):
+            abort(404)
+        return redirect(app.config["SITE_BASE"] + "thoughts/", code=301)
+
+    @app.route("/thoughts/", strict_slashes=False)
+    def thoughts():
         return render_template("notes.html", **load_section("notes"))
 
     @app.route("/about/", strict_slashes=False)

@@ -686,10 +686,13 @@ def _note_content(text: str, file: Path):
     return text[match.end():].strip(), links
 
 
+SECTION_SLUGS = {"notes": "thoughts", "about": "about"}
+
+
 def load_section(section: str, *, limit: int = None) -> dict:
     """Read optional standalone content outside the article index."""
     source = get_site_config().get(section)
-    if section not in ("notes", "about") or not source:
+    if section not in SECTION_SLUGS or not source:
         abort(404)
     path = Path(current_app.config.get("CONTENT_ROOT", ".")) / source
     if section == "about":

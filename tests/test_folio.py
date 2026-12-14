@@ -13,11 +13,11 @@ class PagesDemoTest(unittest.TestCase):
         with patch("sys.argv", ["test", "--site-config", "configs/example.json", "--site-base", "/itso/"]):
             client = create_app().test_client()
         home = client.get("/").get_data(as_text=True)
-        for section in ("notes", "about"):
+        for section in ("thoughts", "about"):
             self.assertIn(f'href="/itso/{section}/"', home)
             self.assertEqual(client.get(f"/{section}/").status_code, 200)
-        self.assertIn('href="/itso/notes/#note-', home)
-        for page in (home, client.get("/notes/").get_data(as_text=True)):
+        self.assertIn('href="/itso/thoughts/#note-', home)
+        for page in (home, client.get("/thoughts/").get_data(as_text=True)):
             self.assertIn('href="https://x.com/', page)
             self.assertIn('href="https://www.linkedin.com/', page)
 
@@ -58,11 +58,16 @@ class FolioTest(unittest.TestCase):
 
     def test_empty_and_disabled_sections(self):
         self.assertNotIn("latest-note-text", self.page("/"))
-        self.assertIn("No thoughts yet", self.page("/notes/"))
+        self.assertIn("No thoughts yet", self.page("/thoughts/"))
+        legacy = self.client.get("/notes/")
+        self.assertEqual(legacy.status_code, 301)
+        self.assertEqual(legacy.location, "/itso/thoughts/")
         for key in ("notes", "about"):
             del self.config[key]
             self.assertEqual(self.client.get(f"/{key}/").status_code, 404)
             self.assertNotIn(f'href="/itso/{key}/"', self.page("/"))
+
+        self.assertEqual(self.client.get("/thoughts/").status_code, 404)
 
     def test_note_order_and_discussions(self):
         (self.notes / "2026-01-02-0900.md").write_text("Earlier note")
@@ -72,7 +77,7 @@ class FolioTest(unittest.TestCase):
         note.write_text(f"---\nx: {urls[0]}\nlinkedin: {urls[1]}\n---\nLatest **note**")
         (self.notes / "2026-01-01-0800.md").write_text("Oldest note")
         home = self.page("/")
-        notes = self.page("/notes/")
+        notes = self.page("/thoughts/")
         self.assertIn(">Thoughts</h2>", home)
         self.assertIn("All thoughts", home)
         self.assertIn(">Thoughts</h1>", notes)
@@ -80,19 +85,19 @@ class FolioTest(unittest.TestCase):
         self.assertIn("Earlier note", home)
         self.assertNotIn("Oldest note", home)
         self.assertIn("Oldest note", notes)
-        self.assertIn("/itso/notes/#note-2026-01-02-1700", home)
+        self.assertIn("/itso/thoughts/#note-2026-01-02-1700", home)
         self.assertLess(notes.index("Latest"), notes.index("Earlier note"))
         for page in (home, notes):
             for url in urls:
                 self.assertEqual(page.count(f'href="{url}"'), 1)
         note.write_text("---\nx: https://x.com.invalid/demo/status/123\n---\nTest")
         with self.assertRaises(ValueError):
-            self.page("/notes/")
+            self.page("/thoughts/")
 
     def test_photo_and_prefix(self):
         (self.notes / "2026-01-01-1200.md").write_text("![Photo](/static/photo.jpg)")
         self.assertIn("View photo", self.page("/"))
-        self.assertIn('src="/itso/static/photo.jpg"', self.page("/notes/"))
+        self.assertIn('src="/itso/static/photo.jpg"', self.page("/thoughts/"))
         self.assertIn('src="/itso/static/itso/img/', self.page("/posts/welcome-itso/"))
         for url in ("/itso/static/a.jpg", "https://example.org/static/a.jpg"):
             self.assertIn(f'src="{url}"', process_markdown(f"![a]({url})"))
@@ -100,7 +105,7 @@ class FolioTest(unittest.TestCase):
     def test_sitemap_and_feed(self):
         self.config["base_url"] = "https://example.org/itso"
         urls = ElementTree.fromstring(self.page("/sitemap.xml")).findall(".//{*}loc")
-        for name in ("notes", "about"):
+        for name in ("thoughts", "about"):
             self.assertIn(f"https://example.org/itso/{name}/", [loc.text for loc in urls])
         ElementTree.fromstring(self.page("/feed.xml"))
         self.assertIn('data-theme="folio"', self.page("/about/"))

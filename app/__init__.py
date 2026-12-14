@@ -8,7 +8,7 @@ from babel.dates import format_date
 from app.config import get_config
 from app.i18n import load_translations, make_translator
 from app.routes import register_routes
-from app.services.content import get_site_config, get_theme_config, slugify_tag
+from app.services.content import SECTION_SLUGS, get_site_config, get_theme_config, slugify_tag
 from app.build import vite_manifest
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -119,7 +119,7 @@ def create_app():
             return page_url(f"/tags/{slugify_tag(tag)}/")
 
         return dict(
-            sections=[key for key in ("notes", "about") if site_cfg.get(key)],
+            sections=[slug for key, slug in SECTION_SLUGS.items() if site_cfg.get(key)],
             site=site,
             theme=theme,
             profile=profile,

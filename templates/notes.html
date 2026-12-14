@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ t('navbar.notes') }}{% endblock %}
 {% block canonical_link %}
-{% set url = canonical_url(page_url('/notes/')) %}
+{% set url = canonical_url(page_url('/thoughts/')) %}
 {% if url %}<link rel="canonical" href="{{ url }}">{% endif %}
 {% endblock %}
 {% block content %}
