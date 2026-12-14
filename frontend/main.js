@@ -264,6 +264,10 @@ window.toggleQR = function toggleQR(el) {
 
 $(function () {
   setupColorModeToggle()
+  if (document.body.dataset.theme === 'folio') {
+    // Scroll the wrapper so columns retain the browser's native table layout.
+    $('.post-content table').wrap('<div class="table-scroll"></div>')
+  }
   setupArticleReading()
   var mermaidBlocks = []
   $('pre > code.language-mermaid').each(function () {
