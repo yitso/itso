@@ -35,6 +35,8 @@ Itso sends no thought text in the event.
 - **Cloudflare Web Analytics** [does not support custom events](https://developers.cloudflare.com/web-analytics/faq/).
   It still records the Thoughts page visit.
 
+The list starts with five entries. It loads older entries in batches of five while the end of the list is visible. Opening a `/thoughts/#thought-YYYY-MM-DD-HHMM` link loads through the requested entry. Without JavaScript, follow “Older thoughts” to read the next batch.
+
 ## Discussion links
 
 Add one or both original post URLs above the thought. Replace the example addresses with real permalinks.

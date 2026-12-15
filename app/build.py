@@ -120,15 +120,16 @@ def _write_build_manifest(site_dir: Path, cfg, article_count: int):
 
 def build_static_site(cfg, skip_assets: bool = False):
     from app import create_app
+    from app.pagination import post_page, post_page_count, thought_pages
     from app.services.content import (
         article_neighbors,
         get_all_tags,
         get_articles_by_tag,
         get_site_config,
+        load_about,
         load_article_content_by_slug,
         load_article_metadata,
         recent_thoughts,
-        load_section,
     )
 
     if not skip_assets:
@@ -156,16 +157,22 @@ def build_static_site(cfg, skip_assets: bool = False):
             "index.html",
             render_template("index.html", articles=articles[:5], thoughts=recent_thoughts()),
         )
-        _write_html(
-            site_dir,
-            "posts/index.html",
-            render_template("list.html", articles=articles),
-        )
+        post_paths = []
+        for number in range(1, post_page_count(articles) + 1):
+            page = post_page(articles, number)
+            post_paths.append(page["path"])
+            _write_html(site_dir, page["path"].lstrip("/") + "index.html",
+                        render_template("list.html", **page))
 
-        for section in ("thoughts", "about"):
-            if get_site_config().get(section):
-                html = render_template(f"{section}.html", **load_section(section))
-                _write_html(site_dir, f"{section}/index.html", html)
+        if get_site_config().get("thoughts"):
+            for page in thought_pages():
+                path = page["path"].lstrip("/")
+                if path.endswith("/"):
+                    path += "index.html"
+                _write_html(site_dir, path, render_template("thoughts.html", **page))
+
+        if get_site_config().get("about"):
+            _write_html(site_dir, "about/index.html", render_template("about.html", bio=load_about()))
 
         neighbors = article_neighbors(articles)
         for item in articles:
@@ -209,7 +216,7 @@ def build_static_site(cfg, skip_assets: bool = False):
         site_cfg_data = get_site_config()
         base_url = (site_cfg_data.get("base_url") or "").rstrip("/")
         if base_url:
-            sitemap_xml = render_template("sitemap.xml", articles=articles, tags=tags)
+            sitemap_xml = render_template("sitemap.xml", articles=articles, tags=tags, post_paths=post_paths)
             (site_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
 
             feed_articles = sorted(
@@ -236,7 +243,7 @@ def build_static_site(cfg, skip_assets: bool = False):
 
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
     print(f"[site] generated static site at {site_dir}")
-    print(f"[site] pages: home=1 list=1 details={len(articles)} tags={len(tags)}")
+    print(f"[site] pages: home=1 list={len(post_paths)} details={len(articles)} tags={len(tags)}")
 
 
 def main(argv=None):

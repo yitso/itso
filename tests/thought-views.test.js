@@ -55,10 +55,14 @@ test('thought views require uninterrupted visibility and only count once per ent
   switchTab(true)
   switchTab(false)
   assert.deepEqual(observed, new Set([second]))
+  const third = { id: 'thought-2026-12-13-1520' }
+  document.dispatchEvent(new CustomEvent('thoughts:append', { detail: [third] }))
+  assert.deepEqual(observed, new Set([second, third]))
   show(first, 1)
   show(second, 1)
+  show(third, 1)
   t.mock.timers.tick(1000)
-  const ids = ['2026-12-14-2040', '2026-12-14-2050']
+  const ids = ['2026-12-14-2040', '2026-12-14-2050', '2026-12-13-1520']
   assert.deepEqual(events, ids.map(thought_id =>
     ['event', 'thought_view', { thought_id, send_to: 'G-AB12CD34EF' }]))
   assert.deepEqual(window._hmt, ids.map(id => ['_trackEvent', 'thought', 'view', id]))

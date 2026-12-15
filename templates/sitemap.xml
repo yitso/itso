@@ -5,11 +5,13 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  {% for path in post_paths %}
   <url>
-    <loc>{{ canonical_url(posts_url) }}</loc>
+    <loc>{{ canonical_url(page_url(path)) }}</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  {% endfor %}
   {% for section in sections %}
   <url><loc>{{ canonical_url(page_url('/' ~ section ~ '/')) }}</loc></url>
   {% endfor %}

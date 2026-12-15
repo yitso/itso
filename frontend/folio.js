@@ -1,7 +1,5 @@
 // Move the original diagram so SVG ids and internal references stay unique.
-export function enableFolioZoom() {
-  if (!window.HTMLDialogElement || !document.querySelector('#post-content img, #post-content .mermaid')) return
-  const zh = document.documentElement.lang.startsWith('zh')
+function createViewer(zh) {
   const dialog = document.createElement('dialog')
   dialog.className = 'folio-view'
   dialog.innerHTML = '<button type="button">×</button><div class="viewport"></div>'
@@ -12,9 +10,16 @@ export function enableFolioZoom() {
   dialog.onclick = event => {
     if (event.target === dialog) dialog.close()
   }
-  const viewport = dialog.querySelector('.viewport')
   document.body.append(dialog)
-  document.querySelectorAll('#post-content img, #post-content .mermaid').forEach(media => {
+  return dialog
+}
+
+export function enableFolioZoom(items) {
+  if (!window.HTMLDialogElement || !items.length) return
+  const zh = document.documentElement.lang.startsWith('zh')
+  const dialog = document.querySelector('dialog.folio-view') || createViewer(zh)
+  const viewport = dialog.querySelector('.viewport')
+  items.forEach(media => {
     if (media.closest('a, button, svg, .mermaid img') || media.querySelector('a')) return
     const svg = media.querySelector('svg')
     if (svg && svg.viewBox.baseVal.width) {

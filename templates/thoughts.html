@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ t('navbar.thoughts') }}{% endblock %}
 {% block canonical_link %}
-{% set url = canonical_url(page_url('/thoughts/')) %}
+{% set url = canonical_url(page_url(path)) %}
 {% if url %}<link rel="canonical" href="{{ url }}">{% endif %}
 {% endblock %}
 {% block content %}
@@ -22,5 +22,11 @@
         src="{{ site_url('/' ~ vite_dist_path ~ '/' ~ vite_manifest['frontend/thought-views.js'].file) }}"
         {% if analytics.ga4 %}data-ga4="{{ analytics.ga4 }}"{% endif %}
         {% if analytics.baidu %}data-baidu{% endif %}></script>
+{% endif %}
+{% if next_path %}
+<div class="thoughts-more" role="status">
+  <a rel="next" href="{{ page_url(next_path) }}"
+     data-loading="{{ t('thoughts.loading') }}" data-retry="{{ t('thoughts.retry') }}">{{ t('thoughts.more') }}</a>
+</div>
 {% endif %}
 {% endblock %}

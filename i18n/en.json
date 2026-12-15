@@ -1,4 +1,10 @@
 {
+  "pagination.posts": "Post pages",
+  "pagination.previous": "Previous",
+  "pagination.next": "Next",
+  "thoughts.more": "Older thoughts",
+  "thoughts.loading": "Loading…",
+  "thoughts.retry": "Couldn’t load more. Try again",
   "thoughts.discuss_x": "Discuss on X",
   "thoughts.discuss_linkedin": "Discuss on LinkedIn",
   "home.all_thoughts": "All thoughts",
