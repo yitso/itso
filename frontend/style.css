@@ -934,6 +934,7 @@ mjx-container[display] {
 
     /* Mobile navbar: logo left, hamburger right */
     .navbar-fixed-top {
+        padding-block: 0; /* The mobile header already supplies the full navbar height. */
         overflow: visible; /* allow dropdown to float below */
     }
 
