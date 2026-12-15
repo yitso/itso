@@ -71,7 +71,8 @@ Optional promotion fields:
 Output directory contains:
 
 - `index.html`
-- `posts/index.html`
+- `posts/index.html` and `posts/page/<n>/index.html` from page 2 onward, with up to 10 posts per page including pinned posts
+- `thoughts/index.html` and `thoughts/before-<timestamp>.html` when Thoughts is enabled, with up to 5 entries per batch
 - `posts/<id>/index.html`
 - `tags/index.html`
 - `tags/<slug>/index.html`

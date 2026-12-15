@@ -7,6 +7,7 @@ import subprocess
 import unicodedata
 from datetime import datetime
 from functools import lru_cache
+from itertools import islice
 from pathlib import Path
 from urllib.parse import urlsplit
 from typing import Dict, List, Optional
@@ -707,20 +708,25 @@ def _thought_content(text: str, file: Path):
     return text[match.end():].strip(), links
 
 
-def load_section(section: str, *, limit: int = None) -> dict:
+def _section_path(section: str) -> Path:
     """Read optional standalone content outside the article index."""
     source = get_site_config().get(section)
     if section not in ("thoughts", "about") or not source:
         abort(404)
-    path = Path(current_app.config.get("CONTENT_ROOT", ".")) / source
-    if section == "about":
-        return {"bio": process_markdown(path.read_text(encoding="utf-8"))}
+    return Path(current_app.config.get("CONTENT_ROOT", ".")) / source
+
+
+def load_about():
+    return process_markdown(_section_path("about").read_text(encoding="utf-8"))
+
+
+def iter_thoughts(before=None):
+    path = _section_path("thoughts")
 
     if not path.is_dir():
         raise ValueError(f"Missing thoughts directory: {path}")
-    thoughts = []
     for file in sorted(path.glob("*.md"), reverse=True):
-        if file.name.startswith("."):
+        if file.name.startswith(".") or (before and file.stem >= before):
             continue
         try:
             stamp = datetime.strptime(file.stem, "%Y-%m-%d-%H%M")
@@ -728,18 +734,15 @@ def load_section(section: str, *, limit: int = None) -> dict:
             raise ValueError(f"Expected YYYY-MM-DD-HHMM.md: {file}") from exc
         body, links = _thought_content(file.read_text(encoding="utf-8").strip(), file)
         if body:
-            thoughts.append({
+            yield {
                 "id": file.stem,
                 "date": stamp,
                 "body": process_markdown(body),
                 "discussion": links,
-            })
-            if len(thoughts) == limit:
-                break
-    return {"thoughts": thoughts}
+            }
 
 
 def recent_thoughts():
     if not get_site_config().get("thoughts"):
         return []
-    return load_section("thoughts", limit=2)["thoughts"]
+    return list(islice(iter_thoughts(), 2))

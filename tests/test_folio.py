@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -5,10 +6,43 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 from app import create_app
-from app.services.content import article_neighbors, get_site_config, process_markdown
+from app.build import build_static_site
+from app.config import get_config
+from app.services.content import article_neighbors, get_site_config, load_article_metadata, process_markdown
 
 
 class PagesDemoTest(unittest.TestCase):
+    def test_static_lists_match_flask_under_subpath(self):
+        with tempfile.TemporaryDirectory() as directory, patch("sys.argv", [
+            "test", "--site-config", "configs/example.json", "--site-base", "/itso/",
+            "--static-site-dir", str(Path(directory) / "dist"),
+        ]):
+            cfg = get_config()
+            with patch("app.build.shutil.copytree"):
+                build_static_site(cfg, skip_assets=True)
+            client = create_app().test_client()
+            for section, selector, size in [
+                ("posts", 'class="post-item"', 10),
+                ("thoughts", '<article id="thought-', 5),
+            ]:
+                path = f"/{section}/"
+                seen = set()
+                while path:
+                    self.assertNotIn(path, seen)
+                    seen.add(path)
+                    target = Path(cfg.STATIC_SITE_DIR) / path.lstrip("/")
+                    if target.is_dir():
+                        target /= "index.html"
+                    html = target.read_text(encoding="utf-8")
+                    self.assertEqual(html, client.get(path).get_data(as_text=True))
+                    link = re.search(r'rel="next" href="/itso(/[^"]+)"', html)
+                    if link:
+                        self.assertEqual(html.count(selector), size)
+                    else:
+                        self.assertLessEqual(html.count(selector), size)
+                    path = link[1] if link else None
+                self.assertGreater(len(seen), 1)
+
     def test_example_navigation_and_latest_thought(self):
         with patch("sys.argv", ["test", "--site-config", "configs/example.json", "--site-base", "/itso/"]):
             client = create_app().test_client()
@@ -88,6 +122,43 @@ class FolioTest(unittest.TestCase):
         thought.write_text("---\nx: https://x.com.invalid/demo/status/123\n---\nTest")
         with self.assertRaises(ValueError):
             self.page("/thoughts/")
+
+    def test_post_pagination(self):
+        self.config["base_url"] = "https://example.org/itso"
+        articles = load_article_metadata()
+        first = self.page("/posts/")
+        second = self.page("/posts/page/2/")
+        self.assertEqual(first.count('class="post-item"'), 10)
+        self.assertIn('rel="next" href="/itso/posts/page/2/"', first)
+        self.assertIn('rel="prev" href="/itso/posts/"', second)
+        self.assertNotIn('rel="next"', second)
+        self.assertIn('rel="canonical" href="https://example.org/itso/posts/page/2/"', second)
+        self.assertIn('https://example.org/itso/posts/page/2/', self.page("/sitemap.xml"))
+        ids = re.findall(r'<h2 class="post-title">\s*<a href="/itso/posts/([^/]+)/"', first + second)
+        self.assertEqual(ids, [article["id"] for article in articles])
+        self.assertEqual(ids[0], "welcome-itso")
+        self.assertEqual(self.client.get("/posts/page/3/").status_code, 404)
+        for count in (0, 10):
+            with patch("app.routes.load_article_metadata", return_value=articles[:count]):
+                self.assertNotIn('class="posts-pagination"', self.page("/posts/"))
+                self.assertEqual(self.client.get("/posts/page/2/").status_code, 404)
+
+    def test_thought_batches_skip_empty_files_and_keep_stable_cursor(self):
+        for day in range(1, 11):
+            (self.thoughts / f"2026-01-{day:02}-0900.md").write_text(f"Entry {day}")
+        (self.thoughts / "2026-01-07-1200.md").write_text(" ")
+        first = self.page("/thoughts/")
+        path = "/thoughts/before-2026-01-06-0900.html"
+        self.assertIn(f'rel="next" href="/itso{path}"', first)
+        self.assertNotIn("Entry 5", first)
+        (self.thoughts / "2026-01-11-0900.md").write_text("Newer entry")
+        second = self.page(path)
+        self.assertNotIn("thoughts-more", second)
+        self.assertNotIn("Newer entry", second)
+        self.assertEqual(re.findall(r"Entry (\d+)", first + second),
+                         [str(day) for day in range(10, 0, -1)])
+        for cursor in ("invalid", "2026-01-01-0900"):
+            self.assertEqual(self.client.get(f"/thoughts/before-{cursor}.html").status_code, 404)
 
     def test_photo_and_prefix(self):
         (self.thoughts / "2026-01-01-1200.md").write_text("![Photo](/static/photo.jpg)")

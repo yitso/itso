@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}{{ t('page.all_articles.title') }}{% endblock %}
+{% block title %}{{ t('page.all_articles.title') }}{% if page > 1 %} · {{ page }}{% endif %}{% endblock %}
 
 {% block canonical_link %}
-{% set _url = canonical_url(posts_url) %}
+{% set _url = canonical_url(page_url(path)) %}
 {% if _url %}<link rel="canonical" href="{{ _url }}"><meta property="og:url" content="{{ _url }}">{% endif %}
 {% endblock %}
 
@@ -47,6 +47,17 @@
             </article>
             {% if not loop.last %}<hr class="post-divider">{% endif %}
         {% endfor %}
+        {% if total > 1 %}
+        <nav class="posts-pagination" aria-label="{{ t('pagination.posts') }}">
+            {% if previous_path %}
+            <a rel="prev" href="{{ page_url(previous_path) }}">← {{ t('pagination.previous') }}</a>
+            {% endif %}
+            <span aria-current="page">{{ page }} / {{ total }}</span>
+            {% if next_path %}
+            <a rel="next" href="{{ page_url(next_path) }}">{{ t('pagination.next') }} →</a>
+            {% endif %}
+        </nav>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

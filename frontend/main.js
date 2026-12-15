@@ -1,3 +1,4 @@
+import { setupThoughts } from "./thoughts.js"
 import { enableFolioZoom, setupFolioContents } from "./folio.js"
 
 import './style.css';
@@ -262,39 +263,37 @@ window.toggleQR = function toggleQR(el) {
   $target.toggle()
 }
 
+async function enhanceContent(roots) {
+  const content = $(roots)
+  const folio = document.body.dataset.theme === 'folio'
+  if (folio) {
+    // Scroll the wrapper so columns retain the browser's native table layout.
+    content.find('table').filter('.post-content table').wrap('<div class="table-scroll"></div>')
+  }
+  content.find('pre > code.language-mermaid').each(function () {
+    $(this).parent().replaceWith($('<div>').addClass('mermaid').text(this.textContent))
+  })
+  content.find('pre code').each(function () {
+    hljs.highlightElement(this)
+  })
+
+  const diagrams = content.find('.mermaid').get()
+  try {
+    if (diagrams.length) await mermaid.run({ nodes: diagrams })
+  } finally {
+    if (folio) enableFolioZoom(content.find('img, .mermaid').filter('#post-content *').get())
+  }
+}
+
 $(function () {
   setupColorModeToggle()
-  if (document.body.dataset.theme === 'folio') {
-    // Scroll the wrapper so columns retain the browser's native table layout.
-    $('.post-content table').wrap('<div class="table-scroll"></div>')
-  }
   setupArticleReading()
-  var mermaidBlocks = []
-  $('pre > code.language-mermaid').each(function () {
-    var rawHtml = $(this).html()
-    var decoded = $('<textarea>').html(rawHtml).val()
-    var $div = $('<div></div>').addClass('mermaid').text(decoded)
-    mermaidBlocks.push({ old: $(this).parent(), new: $div })
+  mermaid.initialize({ startOnLoad: false, theme: 'default' })
+  enhanceContent(document)
+  setupThoughts(items => {
+    enhanceContent(items)
+    window.MathJax?.typesetPromise?.(items)
   })
-
-  for (var i = 0; i < mermaidBlocks.length; i++) {
-    mermaidBlocks[i].old.replaceWith(mermaidBlocks[i].new)
-  }
-
-  hljs.highlightAll();
-
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: 'default'
-  })
-
-  ;(async () => {
-    try {
-      await mermaid.run({ querySelector: '.mermaid' })
-    } finally {
-      if (document.body.dataset.theme === 'folio') enableFolioZoom()
-    }
-  })()
 
   $(document).on('click', function (evt) {
     if (!$(evt.target).closest('.social-link').length) {

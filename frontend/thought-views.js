@@ -47,6 +47,12 @@ function observeThoughts() {
     }
   }
 
+  document.addEventListener('thoughts:append', event => {
+    for (const article of event.detail) {
+      remaining.add(article)
+      if (!document.hidden) observer.observe(article)
+    }
+  })
   document.addEventListener('visibilitychange', syncVisibility)
   syncVisibility()
 }
