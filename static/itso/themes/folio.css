@@ -152,8 +152,10 @@ body {
 .thought-discussion a, .thoughts .thought-discussion a:not(.heading-anchor) {
   color: var(--text-soft); font: 13px/2 var(--sans); text-decoration: none;
 }
-.thought-discussion a:is(:hover, :focus-visible),
-.thoughts .thought-discussion a:not(.heading-anchor):is(:hover, :focus-visible) {
-  color: var(--text-main); text-decoration: underline;
+.thought-discussion a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .thought-discussion a:hover, .thoughts .thought-discussion a:not(.heading-anchor):hover {
+    color: var(--text-main); text-decoration: underline;
+  }
 }
 .thoughts article:has(.thought-discussion) > p:last-of-type { margin-bottom: 0; }
