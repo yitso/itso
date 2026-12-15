@@ -136,14 +136,26 @@ body {
   overflow: hidden; overflow-wrap: anywhere; margin-top: 5px;
   font: 17px/1.65 var(--book); color: var(--text-main);
 }
-.latest-thought-text:hover, .latest-thought-text:focus { color: inherit; text-underline-offset: .2em; }
+.latest-thought-text:hover, .latest-thought-text:focus-visible { color: inherit; }
+
+.announcement-link, .home-heading a, .latest-thought-text { text-decoration: none; }
+:is(.announcement-link, .home-heading a, .latest-thought-text):focus-visible {
+  text-decoration: underline; text-underline-offset: .2em;
+}
+@media (hover: hover) {
+  :is(.announcement-link, .home-heading a, .latest-thought-text):hover {
+    text-decoration: underline; text-underline-offset: .2em;
+  }
+}
 
 .thought-discussion { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
 .thought-discussion a, .thoughts .thought-discussion a:not(.heading-anchor) {
   color: var(--text-soft); font: 13px/2 var(--sans); text-decoration: none;
 }
-.thought-discussion a:is(:hover, :focus-visible),
-.thoughts .thought-discussion a:not(.heading-anchor):is(:hover, :focus-visible) {
-  color: var(--text-main); text-decoration: underline;
+.thought-discussion a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .thought-discussion a:hover, .thoughts .thought-discussion a:not(.heading-anchor):hover {
+    color: var(--text-main); text-decoration: underline;
+  }
 }
 .thoughts article:has(.thought-discussion) > p:last-of-type { margin-bottom: 0; }
