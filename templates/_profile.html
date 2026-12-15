@@ -20,7 +20,7 @@
             {% if s.show %}
               <span class="social-link social-link--{{ s.name|lower|replace(' ', '-') }}" title="{{ s.name }}">
                 {% if s.url %}
-                  <a class="social-anchor" href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.name }}">
+                  <a class="social-anchor" href="{{ s.url }}" rel="noopener" aria-label="{{ s.name }}">
                     <img class="social-icon" src="{{ site_url(s.icon) }}" alt="{{ s.name }}">
                   </a>
                 {% else %}
