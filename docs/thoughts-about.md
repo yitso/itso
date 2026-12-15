@@ -8,6 +8,33 @@ Write the About body in Markdown without front matter. The page uses the homepag
 
 The homepage previews the two newest nonempty thoughts and links each preview to its entry on /thoughts/. An empty or disabled Thoughts section takes no space on the homepage.
 
+## View statistics
+
+Enable [GA4 or Baidu Tongji](../README.md#visitor-analytics) and rebuild
+the site to track individual entries on `/thoughts/`. Homepage previews
+are excluded. These events leave the pageview count unchanged and do
+not display a public counter.
+
+A view requires more than half of the entry to stay visible for one
+continuous second. The timer resets if visibility drops to 50% or less,
+or if the reader switches tabs. Scrolling back to an entry already counted in the same document
+does not count it again. Reloading allows a new view.
+An entry at least twice as tall as the available viewport cannot meet
+the threshold on that screen.
+
+The event uses the filename without `.md` (for example, `2026-12-14-2040`).
+Itso sends no thought text in the event.
+
+- **GA4** records `thought_view`. Register `thought_id` as an
+  [event-scoped custom dimension](https://support.google.com/analytics/answer/14239696).
+  In Explorations, filter by event name `thought_view` and break down
+  Event count by that dimension.
+- **Baidu Tongji** records a [custom event](https://tongji.baidu.com/web/help/article?id=236&type=0).
+  In the event report, select category `thought` and action `view`, then
+  group by label to see each entry's count.
+- **Cloudflare Web Analytics** [does not support custom events](https://developers.cloudflare.com/web-analytics/faq/).
+  It still records the Thoughts page visit.
+
 ## Discussion links
 
 Add one or both original post URLs above the thought. Replace the example addresses with real permalinks.

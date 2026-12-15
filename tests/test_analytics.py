@@ -63,6 +63,21 @@ class AnalyticsTest(unittest.TestCase):
         self.assertNotIn("googletagmanager.com", html)
         self.assertNotIn("hm.baidu.com", html)
 
+    def test_thought_views_only_load_for_supported_providers_on_thoughts(self):
+        for ga4, baidu in ((False, False), (True, False), (False, True), (True, True)):
+            with self.subTest(ga4=ga4, baidu=baidu):
+                self.config["analytics"] = {
+                    "ga4": {"enabled": ga4, "measurement_id": GA4},
+                    "baidu": {"enabled": baidu, "site_id": BAIDU},
+                    "cloudflare": {"enabled": True, "token": CLOUDFLARE},
+                }
+                html = self.page("/thoughts/")
+                self.assertEqual(html.count('id="thought-views"'), int(ga4 or baidu))
+                self.assertEqual(f'data-ga4="{GA4}"' in html, ga4)
+                self.assertEqual("data-baidu" in html, baidu)
+                self.assertNotIn('id="thought-views"', self.page("/"))
+                self.assertNotIn('id="thought-views"', self.page("/posts/welcome-itso/"))
+
     def test_all_providers_load_once_per_page(self):
         self.config["analytics"] = {
             "ga4": {"enabled": True, "measurement_id": GA4},
