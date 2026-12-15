@@ -94,7 +94,7 @@
             {% if article.promo.mirror.url %}
             <div class="promo-block promo-mirror">
                 <h3>{{ t('article.read_elsewhere') }}</h3>
-                <a class="promo-pill" href="{{ article.promo.mirror.url }}" target="_blank" rel="noopener noreferrer">
+                <a class="promo-pill" href="{{ article.promo.mirror.url }}" rel="noopener noreferrer">
                     {{ article.promo.mirror.label or article.promo.mirror.platform or t('article.read_external') }}
                 </a>
             </div>
@@ -105,7 +105,7 @@
                 <h3>{{ t('article.connect') }}</h3>
                 <div class="promo-links-wrap">
                     {% for item in article.promo.social_links %}
-                    <a class="promo-pill" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+                    <a class="promo-pill" href="{{ item.url }}" rel="noopener noreferrer">
                         {{ item.label or item.name }}
                     </a>
                     {% endfor %}
@@ -125,7 +125,7 @@
                 <p>{{ article.promo.cta.text }}</p>
                 {% endif %}
 
-                <a class="promo-pill" href="{{ article.promo.cta.url }}" target="_blank" rel="noopener noreferrer">
+                <a class="promo-pill" href="{{ article.promo.cta.url }}" rel="noopener noreferrer">
                     {{ article.promo.cta.label or t('article.learn_more') }}
                 </a>
             </div>

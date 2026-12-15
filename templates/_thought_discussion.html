@@ -1,7 +1,7 @@
 {% if thought.discussion %}
 <div class="thought-discussion">
   {% for platform, href in thought.discussion.items() %}
-  <a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ t('thoughts.discuss_' ~ platform) }} <span aria-hidden="true">↗</span></a>
+  <a href="{{ href }}" rel="noopener noreferrer">{{ t('thoughts.discuss_' ~ platform) }} <span aria-hidden="true">↗</span></a>
   {% endfor %}
 </div>
 {% endif %}

@@ -21,6 +21,12 @@
         }
         if (!['http:', 'https:'].includes(url.protocol) || url.origin === location.origin) return;
 
+        // Keep native navigation for touch devices so app handoff leaves no empty tab.
+        if (!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
+          link.removeAttribute("target");
+          return;
+        }
+
         event.preventDefault();
         window.open(url.href, '_blank', 'popup,noopener,noreferrer');
       });
@@ -175,7 +181,7 @@
         <span class="announcement-text">{{ announcement.text }}</span>
         {% if announcement.link and announcement.link.url %}
         <span class="announcement-sep">·</span>
-        <a class="announcement-link" href="{{ announcement.link.url }}" target="_blank" rel="noopener">{{ announcement.link.label or announcement.link.url }}</a>
+        <a class="announcement-link" href="{{ announcement.link.url }}" rel="noopener">{{ announcement.link.label or announcement.link.url }}</a>
         {% endif %}
       </div>
     </div>
@@ -193,7 +199,7 @@
         <p class="copyright">
           &copy; {{ site_year_text }}
             {% if footer.copyright.url %}
-              <a href="{{ footer.copyright.url }}" target="_blank" rel="noopener">{{ footer.copyright.owner_name }}</a>
+              <a href="{{ footer.copyright.url }}" rel="noopener">{{ footer.copyright.owner_name }}</a>
             {% else %}
               {{ footer.copyright.owner_name }}
             {% endif %}
@@ -207,7 +213,7 @@
                   {{ footer.copyright.notice.license.prefix }}
                 {% endif %}
                 {% if footer.copyright.notice.license.url %}
-                  <a href="{{ footer.copyright.notice.license.url }}" target="_blank" rel="noopener">
+                  <a href="{{ footer.copyright.notice.license.url }}" rel="noopener">
                     {{ footer.copyright.notice.license.name }}
                   </a>
                 {% else %}
@@ -232,7 +238,7 @@
    <div class="footer-legal">
      {% for legal in footer.legals %}
        {% if legal.enabled and legal.value %}
-         <a href="{{ legal.url }}" target="_blank" rel="noopener">
+         <a href="{{ legal.url }}" rel="noopener">
            {% if legal.icon %}
              <img class="mps-icon" src="{{ site_url(legal.icon) }}" alt="{{ legal.name }}">
            {% endif %}
