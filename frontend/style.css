@@ -814,16 +814,6 @@ body {
     border-color: var(--accent-strong);
 }
 
-.promo-pill-primary {
-    background: var(--accent-strong);
-    color: var(--text-on-accent);
-    border-color: var(--accent-strong);
-}
-
-.promo-pill-primary:hover {
-    filter: brightness(0.95);
-}
-
 .site-footer {
     margin-top: 44px;
     padding: 28px 0 34px;
