@@ -10,7 +10,7 @@ body {
 .navbar-default { box-shadow: none; border-bottom: 1px solid var(--line); }
 .nav-shell, .main-shell, .site-footer .container { max-width: 748px; width: 100%; }
 .nav-shell { padding-inline: 22px; }
-.navbar-brand, .profile-name, .post-title, .post-preview h2, .page-header {
+.navbar-brand, .profile-name, .post-title, .post-preview h2, .post-item .post-title, .page-header {
   font-family: var(--sans); font-weight: 750;
   letter-spacing: -.02em;
 }
@@ -43,9 +43,9 @@ body {
   .profile-avatar { width: 52px; height: 52px; }
   .post-preview-layout { gap: 10px; }
 }
-.post-preview h2, .post-item .post-title { line-height: 1.28; margin: 0 0 3px; }
-.post-preview h2 { font-size: 18px; font-weight: 600; }
-.post-item .post-title { font-size: clamp(18px, 3vw, 22px); }
+.post-preview h2, .post-item .post-title {
+  font-size: 18px; font-weight: 600; line-height: 1.28; margin: 0 0 3px;
+}
 .post-meta { font-size: 14px; letter-spacing: 0; text-transform: none; margin: 0; }
 .post-pin-mark, .tag-badge { color: var(--accent); background: none; border: 0; padding: 0; }
 .post-pin-mark { font-size: 12px; margin-bottom: 4px; }
