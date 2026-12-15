@@ -137,7 +137,7 @@ body {
   font: 17px/1.65 var(--book); color: var(--text-main);
 }
 @media (max-width: 767px) {
-  .latest-thought-text { font-size: 16px; line-height: 1.6; }
+  .latest-thought-text { font-size: 15px; line-height: 1.6; }
 }
 .latest-thought-text:hover, .latest-thought-text:focus-visible { color: inherit; }
 
