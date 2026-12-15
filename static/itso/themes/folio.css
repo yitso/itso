@@ -136,6 +136,9 @@ body {
   overflow: hidden; overflow-wrap: anywhere; margin-top: 5px;
   font: 17px/1.65 var(--book); color: var(--text-main);
 }
+@media (max-width: 767px) {
+  .latest-thought-text { font: 15px/1.6 var(--sans); }
+}
 .latest-thought-text:hover, .latest-thought-text:focus-visible { color: inherit; }
 
 .announcement-link, .home-heading a, .latest-thought-text { text-decoration: none; }
