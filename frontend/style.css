@@ -794,7 +794,7 @@ body {
     gap: 8px;
 }
 
-.promo-pill {
+.post-promo .promo-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -808,10 +808,27 @@ body {
     background: var(--social-bg);
 }
 
-.promo-pill:hover {
-    color: var(--text-on-accent);
-    background: var(--accent-strong);
-    border-color: var(--accent-strong);
+@media (hover: hover) and (pointer: fine) {
+    .post-promo .promo-pill:hover {
+        color: var(--text-on-accent);
+        background: var(--accent-strong);
+        border-color: var(--accent-strong);
+    }
+}
+
+[data-color-mode="dark"] .post-promo .promo-pill {
+    background: #fff;
+    color: #111;
+    border-color: transparent;
+}
+
+.post-promo .promo-pill:active {
+    opacity: 0.8;
+}
+
+.post-promo .promo-pill:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 3px;
 }
 
 .site-footer {
