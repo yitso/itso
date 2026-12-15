@@ -100,6 +100,10 @@ snippet. To verify, open the browser's Network panel and navigate from the
 home page to a post. Check for one request per enabled script (`gtag/js`,
 `beacon.min.js`, or `hm.js`) on each page.
 
+On the Thoughts page, GA4 and Baidu also record [individual thought
+views](docs/thoughts-about.md#view-statistics). Cloudflare Web Analytics
+continues to report pageviews only.
+
 ## SEO and Feed
 
 Set an absolute `base_url` in the site config to enable absolute canonical/social URLs and generated discovery files:
@@ -128,7 +132,7 @@ existing content, set `theme.id` to `folio` and rebuild the frontend assets.
 Folio is the default for new sites and the bundled example. Existing sites with
 `theme.id` set to `default` keep the original theme. Remove that setting to switch to Folio.
 
-Run `python -m unittest discover -s tests` after building the assets.
+Run `python -m unittest discover -s tests` and `node --test tests/*.test.js` after building the assets.
 
 ## Theme Configuration (Pluggable)
 

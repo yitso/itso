@@ -17,4 +17,10 @@
   <p>{{ t('thoughts.empty') }}</p>
   {% endfor %}
 </div>
+{% if thoughts and (analytics.ga4 or analytics.baidu) %}
+<script type="module" id="thought-views"
+        src="{{ site_url('/' ~ vite_dist_path ~ '/' ~ vite_manifest['frontend/thought-views.js'].file) }}"
+        {% if analytics.ga4 %}data-ga4="{{ analytics.ga4 }}"{% endif %}
+        {% if analytics.baidu %}data-baidu{% endif %}></script>
+{% endif %}
 {% endblock %}

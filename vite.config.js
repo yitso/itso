@@ -20,6 +20,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         folioFonts: resolve(__dirname, 'frontend/folio-fonts.css'),
+        thoughtViews: resolve(__dirname, 'frontend/thought-views.js'),
         main: resolve(__dirname, 'frontend/main.js')
       },
       output: {
