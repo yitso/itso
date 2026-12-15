@@ -31,12 +31,12 @@ on:
         description: Python version for build.
         required: false
         type: string
-        default: "3.11"
+        default: "3.12"
       node_version:
         description: Node version for build.
         required: false
         type: string
-        default: "20"
+        default: "24"
     secrets:
       content_repo_token:
         required: false

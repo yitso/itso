@@ -93,6 +93,27 @@ body {
     z-index: 2;
 }
 
+.navbar-toggle {
+    background: transparent;
+    color: var(--text-main);
+}
+
+.navbar-toggle .icon-bar {
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+}
+
+.navbar-nav > li > a {
+    display: block;
+    text-decoration: none;
+}
+
+.footer-links > li {
+    display: inline-block;
+    padding-inline: 5px;
+}
+
 .navbar {
     border: 0;
     min-height: 66px;
@@ -749,7 +770,7 @@ body {
 }
 
 .post-content .mermaid,
-.MathJax_Display {
+mjx-container[display] {
     overflow-x: auto;
 }
 

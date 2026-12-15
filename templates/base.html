@@ -138,7 +138,7 @@
 <body data-theme="{{ theme.id }}">
     <div class="site-bg"></div>
     <div class="site-noise"></div>
-    <nav class="navbar navbar-default navbar-fixed-top">
+    <nav class="navbar navbar-expand-md fixed-top navbar-default navbar-fixed-top">
       <div class="container-fluid nav-shell">
             <div class="navbar-header">
                 <a class="navbar-brand" href="{{ home_url }}">{{ site.nav if site.nav else site.title }}</a>
@@ -154,8 +154,8 @@
                     </div>
                   </div>
                   <button type="button" class="navbar-toggle collapsed"
-                          data-toggle="collapse" data-target="#navbar-collapse">
-                      <span class="sr-only">{{ t('navbar.toggle_navigation') }}</span>
+                          aria-controls="navbar-collapse" aria-expanded="false" data-bs-toggle="collapse" data-bs-target="#navbar-collapse">
+                      <span class="visually-hidden">{{ t('navbar.toggle_navigation') }}</span>
                       <span class="icon-bar"></span>
                       <span class="icon-bar"></span>
                       <span class="icon-bar"></span>
@@ -254,34 +254,18 @@
 </body>
 <script src="{{ asset_url('itso/dist/lib/jquery/jquery.min.js') }}"></script>
 <script src="{{ asset_url('itso/dist/lib/bootstrap/bootstrap.min.js') }}"></script>
-<script src="{{ asset_url('itso/dist/lib/mathjax/MathJax.js') }}"></script>
 <script>
-    MathJax.Hub.Config({
-    tex2jax: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        displayMath: [['$$','$$'], ['\\[','\\]']],
-        processEscapes: true,
-        processEnvironments: true
-    },
-    config: ["MMLorHTML.js"],
-    jax: ["input/TeX", "output/HTML-CSS", "output/NativeMML"],
-    extensions: ["tex2jax.js", "MathMenu.js", "MathZoom.js"],
-    TeX: {
-        extensions: ["AMSmath.js", "AMSsymbols.js", "noErrors.js", "noUndefined.js"]
-    },
-    "HTML-CSS": {
-        availableFonts: ["TeX"],
-        preferredFont: "TeX",
-        webFont: "TeX",
-        imageFont: "TeX",
-        scale: 100,
-        linebreaks: { automatic: true, width: "container" }
-    },
-    NativeMML: {
-        scale: 100,
-        linebreaks: { automatic: true }
-    }
-});
+    window.MathJax = {
+        loader: { paths: { fonts: '[mathjax]/fonts' } },
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true,
+            processEnvironments: true
+        },
+        output: { displayOverflow: 'linebreak' }
+    };
 </script>
+<script defer src="{{ asset_url('itso/dist/lib/mathjax/tex-svg.js') }}"></script>
 <script type="module" src="{{ site_url('/' ~ vite_dist_path ~ '/' ~ vite_manifest['frontend/main.js']['file']) }}"></script>
 </html>
