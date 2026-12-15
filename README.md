@@ -29,6 +29,8 @@ This template now supports two modes:
 
 ## Local Development
 
+Use Node.js 24 with npm 11 and Python 3.12. Update any workflow overrides that still select Node.js 20 or Python 3.9.
+
 Install dependencies:
 
 ```bash

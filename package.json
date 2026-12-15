@@ -13,17 +13,17 @@
     "@fontsource-variable/noto-sans-sc": "^5.3.2",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "@fontsource/noto-serif-sc": "^5.3.2",
-    "bootstrap": "3.4.1",
+    "bootstrap": "^5.3.9",
     "highlight.js": "^11.11.1",
     "jquery": "3.7.1",
-    "mathjax": "2.7.9",
-    "mermaid": "^11.10.0",
-    "vite": "^5.4.0",
-    "vite-plugin-static-copy": "^3.1.2"
+    "mathjax": "^4.1.3",
+    "mermaid": "^12.4.1",
+    "vite": "^7.3.8",
+    "vite-plugin-static-copy": "^3.4.0"
   },
-  "packageManager": "npm@11.3.0",
+  "packageManager": "npm@11.5.2",
   "engines": {
-    "node": "20.19.x",
-    "npm": "11.5.x"
+    "node": "^22.12.0 || ^24.0.0",
+    "npm": "11.x"
   }
 }

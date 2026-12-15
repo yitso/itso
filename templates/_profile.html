@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-md-3 text-center">
         {% if profile.avatar.show %}
-          <img class="profile-avatar img-responsive img-circle center-block"
+          <img class="profile-avatar img-fluid rounded-circle d-block mx-auto"
                 src="{{ site_url(profile.avatar.src) }}"
                alt="{{ profile.avatar.alt }}">
         {% endif %}

@@ -14,7 +14,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'static/itso/dist',
-    emptyOutDir: false,
+    emptyOutDir: true,
     sourcemap: false,
     manifest: true,
     rollupOptions: {
@@ -42,12 +42,10 @@ export default defineConfig({
         // Bootstrap
         { src: 'node_modules/bootstrap/dist/js/bootstrap.min.js', dest: 'lib/bootstrap' },
         { src: 'node_modules/bootstrap/dist/css/bootstrap.min.css', dest: 'lib/bootstrap' },
-        // MathJax
-        { src: 'node_modules/mathjax/MathJax.js', dest: 'lib/mathjax' },
-        { src: 'node_modules/mathjax/config/**', dest: 'lib/mathjax/config' },
-        { src: 'node_modules/mathjax/jax/**', dest: 'lib/mathjax/jax' },
-        { src: 'node_modules/mathjax/extensions/**', dest: 'lib/mathjax/extensions' },
-        { src: 'node_modules/mathjax/fonts/**', dest: 'lib/mathjax/fonts' },
+        // Keep lazy TeX extensions and SVG fonts available offline.
+        { src: 'node_modules/mathjax/tex-svg.js', dest: 'lib/mathjax' },
+        { src: 'node_modules/mathjax/{input,output,ui,a11y,sre}', dest: 'lib/mathjax' },
+        { src: 'node_modules/@mathjax/mathjax-newcm-font/svg', dest: 'lib/mathjax/fonts/mathjax-newcm-font' },
       ]
     })
   ]
