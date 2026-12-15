@@ -136,7 +136,17 @@ body {
   overflow: hidden; overflow-wrap: anywhere; margin-top: 5px;
   font: 17px/1.65 var(--book); color: var(--text-main);
 }
-.latest-thought-text:hover, .latest-thought-text:focus { color: inherit; text-underline-offset: .2em; }
+.latest-thought-text:hover, .latest-thought-text:focus-visible { color: inherit; }
+
+.announcement-link, .home-heading a, .latest-thought-text { text-decoration: none; }
+:is(.announcement-link, .home-heading a, .latest-thought-text):focus-visible {
+  text-decoration: underline; text-underline-offset: .2em;
+}
+@media (hover: hover) {
+  :is(.announcement-link, .home-heading a, .latest-thought-text):hover {
+    text-decoration: underline; text-underline-offset: .2em;
+  }
+}
 
 .thought-discussion { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
 .thought-discussion a, .thoughts .thought-discussion a:not(.heading-anchor) {
