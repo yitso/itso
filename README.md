@@ -66,6 +66,40 @@ Preview static output locally:
 npx serve dist
 ```
 
+## Visitor analytics
+
+All providers are off by default. In your site JSON (see
+[`configs/example.json`](configs/example.json)), set `enabled` to `true` for
+each provider you want and replace its empty value with the public identifier
+from its dashboard. You can enable any combination.
+
+```json
+{
+  "analytics": {
+    "ga4": { "enabled": false, "measurement_id": "" },
+    "cloudflare": { "enabled": false, "token": "" },
+    "baidu": { "enabled": false, "site_id": "" }
+  }
+}
+```
+
+| Provider | Value to copy |
+| --- | --- |
+| [Google Analytics 4](https://support.google.com/analytics/answer/12270356) | Use the web stream's measurement ID, e.g. `G-AB12CD34EF` (`G-` followed by 10 uppercase letters or digits). |
+| [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) | Copy the 32-character hexadecimal `token` from `data-cf-beacon` in the manual installation snippet. Disable automatic injection if you use this option. |
+| [Baidu Tongji (百度统计)](https://tongji.baidu.com/web/help/article?id=175) | Copy the 32-character hexadecimal site ID after `hm.js?` in the asynchronous tracking snippet. |
+
+These values appear in the published HTML. Never use private API keys.
+Itso skips missing or malformed entries independently. Rebuild and redeploy
+the static site (or restart Flask) after changing the config.
+
+Both themes load the selected scripts asynchronously once per document.
+Itso uses full-page navigation and relies on each provider's automatic
+pageviews. Avoid installing the same tracker through a tag manager or another
+snippet. To verify, open the browser's Network panel and navigate from the
+home page to a post. Check for one request per enabled script (`gtag/js`,
+`beacon.min.js`, or `hm.js`) on each page.
+
 ## SEO and Feed
 
 Set an absolute `base_url` in the site config to enable absolute canonical/social URLs and generated discovery files:

@@ -5,6 +5,11 @@
   "theme": {
     "id": "folio"
   },
+  "analytics": {
+    "ga4": { "enabled": false, "measurement_id": "" },
+    "cloudflare": { "enabled": false, "token": "" },
+    "baidu": { "enabled": false, "site_id": "" }
+  },
   "thoughts": "content/thoughts",
   "about": "content/about.md",
   "posts": "content/example-posts",

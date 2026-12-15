@@ -8,7 +8,7 @@ from babel.dates import format_date
 from app.config import get_config
 from app.i18n import load_translations, make_translator
 from app.routes import register_routes
-from app.services.content import get_site_config, get_theme_config, slugify_tag
+from app.services.content import enabled_analytics, get_site_config, get_theme_config, slugify_tag
 from app.build import vite_manifest
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -121,6 +121,7 @@ def create_app():
         return dict(
             sections=[key for key in ("thoughts", "about") if site_cfg.get(key)],
             site=site,
+            analytics=enabled_analytics(site_cfg.get("analytics")),
             theme=theme,
             profile=profile,
             footer=footer,
