@@ -59,6 +59,9 @@
         applyMode(getPreference());
       })();
     </script>
+    {% if analytics %}
+    {% include "_analytics.html" %}
+    {% endif %}
     {% if site.icon %}
     <link rel="shortcut icon" type="image/x-icon" href="{{ site_url(site.icon) }}">
     {% endif %}

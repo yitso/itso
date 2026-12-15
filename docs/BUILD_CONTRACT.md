@@ -24,6 +24,7 @@ Config requirements (`site config` JSON):
 - Optional `theme.id` selects a theme definition from `themes/<id>.json`.
 - Optional `theme.overrides` merges token overrides into the selected theme.
 - Optional `pinned_post_ids` (list of up to 3 article ids) pins posts to the top of listings.
+- Optional [`analytics`](../README.md#visitor-analytics) enables Google Analytics 4, Cloudflare Web Analytics, or Baidu Tongji independently. All are disabled by default.
 - Optional `base_url` (absolute URL, no trailing slash) enables `sitemap.xml` and `robots.txt` generation.
 
 Theme files:

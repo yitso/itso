@@ -20,6 +20,11 @@ META_SPLIT = "---"
 ARTICLE_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 THEME_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 DEFAULT_THEME_ID = "folio"
+ANALYTICS_PROVIDERS = {
+    "ga4": ("measurement_id", r"G-[A-Z0-9]{10}"),
+    "cloudflare": ("token", r"[a-fA-F0-9]{32}"),
+    "baidu": ("site_id", r"[a-fA-F0-9]{32}"),
+}
 
 # Match inline/block math like $...$ or $$...$$ (ignore escaped $)
 MATH_PATTERN = re.compile(r"(?<!\\)(\${1,2})(.*?)(?<!\\)\1", re.DOTALL)
@@ -285,6 +290,22 @@ def get_site_config() -> dict:
     if "SITE_CONFIG" not in current_app.config:
         current_app.config["SITE_CONFIG"] = _read_site_config()
     return current_app.config["SITE_CONFIG"]
+
+
+def enabled_analytics(config) -> Dict[str, str]:
+    """Expose only explicitly enabled, well-formed public tracking IDs."""
+    if not isinstance(config, dict):
+        return {}
+
+    enabled = {}
+    for provider, (field, pattern) in ANALYTICS_PROVIDERS.items():
+        settings = config.get(provider)
+        if not isinstance(settings, dict) or settings.get("enabled") is not True:
+            continue
+        value = settings.get(field)
+        if isinstance(value, str) and re.fullmatch(pattern, value.strip()):
+            enabled[provider] = value.strip()
+    return enabled
 
 
 def _normalize_theme_id(value: str) -> str:

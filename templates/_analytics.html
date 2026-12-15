@@ -1,0 +1,24 @@
+{% if analytics.ga4 %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ analytics.ga4 }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', {{ analytics.ga4 | tojson }});
+    </script>
+{% endif %}
+{% if analytics.cloudflare %}
+    <script async type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{{ {"token": analytics.cloudflare} | tojson }}'></script>
+{% endif %}
+{% if analytics.baidu %}
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.async = true;
+        hm.src = {{ ("https://hm.baidu.com/hm.js?" ~ analytics.baidu) | tojson }};
+        document.head.appendChild(hm);
+      })();
+    </script>
+{% endif %}
