@@ -14,6 +14,7 @@
     "mobile-nav-bg": "var(--bg-main)",
     "header-divider": "var(--line)",
     "promo-bg": "transparent",
+    "social-bg": "var(--bg-card)",
     "inline-code-bg": "#8882",
     "blockquote-bg": "transparent",
     "table-head-bg": "#8882",
