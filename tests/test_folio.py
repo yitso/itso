@@ -8,6 +8,7 @@ from xml.etree import ElementTree
 from app import create_app
 from app.build import build_static_site
 from app.config import get_config
+from app.pagination import page_numbers, post_page_count, post_path
 from app.services.content import article_neighbors, get_site_config, load_article_metadata, process_markdown
 
 
@@ -129,19 +130,41 @@ class FolioTest(unittest.TestCase):
         first = self.page("/posts/")
         second = self.page("/posts/page/2/")
         self.assertEqual(first.count('class="post-item"'), 10)
+        self.assertIn('<a href="/itso/posts/page/2/">2</a>', first)
+        self.assertIn('<span aria-current="page">2</span>', second)
         self.assertIn('rel="next" href="/itso/posts/page/2/"', first)
         self.assertIn('rel="prev" href="/itso/posts/"', second)
-        self.assertNotIn('rel="next"', second)
         self.assertIn('rel="canonical" href="https://example.org/itso/posts/page/2/"', second)
         self.assertIn('https://example.org/itso/posts/page/2/', self.page("/sitemap.xml"))
-        ids = re.findall(r'<h2 class="post-title">\s*<a href="/itso/posts/([^/]+)/"', first + second)
+        total = post_page_count(articles)
+        pages = [first, second] + [self.page(post_path(n)) for n in range(3, total + 1)]
+        self.assertNotIn('rel="next"', pages[-1])
+        ids = re.findall(r'<h2 class="post-title">\s*<a href="/itso/posts/([^/]+)/"', "".join(pages))
         self.assertEqual(ids, [article["id"] for article in articles])
         self.assertEqual(ids[0], "welcome-itso")
-        self.assertEqual(self.client.get("/posts/page/3/").status_code, 404)
+        self.assertEqual(self.client.get(post_path(total + 1)).status_code, 404)
         for count in (0, 10):
             with patch("app.routes.load_article_metadata", return_value=articles[:count]):
                 self.assertNotIn('class="posts-pagination"', self.page("/posts/"))
                 self.assertEqual(self.client.get("/posts/page/2/").status_code, 404)
+
+    def test_numbered_post_pagination(self):
+        self.assertEqual(page_numbers(1, 10), [1, 2, None, 9, 10])
+        self.assertEqual(page_numbers(5, 10), [1, 2, 3, 4, 5, 6, None, 9, 10])
+        self.assertEqual(page_numbers(6, 12), [1, 2, None, 5, 6, 7, None, 11, 12])
+        self.assertEqual(page_numbers(10, 10), [1, 2, None, 9, 10])
+        self.assertEqual(page_numbers(2, 3), [1, 2, 3])
+
+        total = post_page_count(load_article_metadata())
+        first = self.page("/posts/")
+        self.assertIn('<span aria-current="page">1</span>', first)
+        self.assertIn('<span aria-hidden="true">…</span>', first)
+        self.assertIn(f'<a href="/itso/posts/page/{total}/">{total}</a>', first)
+        self.assertNotIn('/itso/posts/page/3/', first)
+        last = self.page(post_path(total))
+        self.assertIn('<a href="/itso/posts/">1</a>', last)
+        self.assertIn(f'<span aria-current="page">{total}</span>', last)
+        self.assertNotIn('href="/itso/posts/page/1/"', last)
 
     def test_thought_batches_skip_empty_files_and_keep_stable_cursor(self):
         for day in range(1, 11):

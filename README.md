@@ -66,6 +66,13 @@ Preview static output locally:
 npx serve dist
 ```
 
+## Post pagination
+
+The post list shows up to ten posts per page. When there are multiple pages,
+numbered links appear between Previous and Next. For example, the first of
+ten pages shows `1 2 … 9 10`. On narrow screens, the arrows keep their
+labels for screen readers.
+
 ## Visitor analytics
 
 All providers are off by default. In your site JSON (see

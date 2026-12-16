@@ -50,11 +50,21 @@
         {% if total > 1 %}
         <nav class="posts-pagination" aria-label="{{ t('pagination.posts') }}">
             {% if previous_path %}
-            <a rel="prev" href="{{ page_url(previous_path) }}">← {{ t('pagination.previous') }}</a>
+            <a rel="prev" href="{{ page_url(previous_path) }}" aria-label="{{ t('pagination.previous') }}">← <span>{{ t('pagination.previous') }}</span></a>
             {% endif %}
-            <span aria-current="page">{{ page }} / {{ total }}</span>
+            <div class="page-numbers">
+                {% for number in page_numbers %}
+                {% if number is none %}
+                <span aria-hidden="true">…</span>
+                {% elif number == page %}
+                <span aria-current="page">{{ number }}</span>
+                {% else %}
+                <a href="{{ page_url(post_path(number)) }}">{{ number }}</a>
+                {% endif %}
+                {% endfor %}
+            </div>
             {% if next_path %}
-            <a rel="next" href="{{ page_url(next_path) }}">{{ t('pagination.next') }} →</a>
+            <a rel="next" href="{{ page_url(next_path) }}" aria-label="{{ t('pagination.next') }}"><span>{{ t('pagination.next') }}</span> →</a>
             {% endif %}
         </nav>
         {% endif %}
