@@ -1,6 +1,6 @@
 from flask import abort
 
-from app.services.content import get_site_config, iter_thoughts
+from app.services.content import iter_thoughts
 
 POSTS_PER_PAGE = 10
 THOUGHTS_PER_BATCH = 5
@@ -32,10 +32,9 @@ def post_page(articles, page):
     if not 1 <= page <= total:
         abort(404)
     start = (page - 1) * POSTS_PER_PAGE
-    numbered = get_site_config().get("post_pagination") == "numbered"
     return dict(articles=articles[start:start + POSTS_PER_PAGE], page=page, total=total,
                 path=post_path(page), post_path=post_path,
-                page_numbers=page_numbers(page, total) if numbered else None,
+                page_numbers=page_numbers(page, total),
                 previous_path=post_path(page - 1) if page > 1 else None,
                 next_path=post_path(page + 1) if page < total else None)
 

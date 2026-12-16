@@ -52,7 +52,6 @@
             {% if previous_path %}
             <a rel="prev" href="{{ page_url(previous_path) }}" aria-label="{{ t('pagination.previous') }}">← <span>{{ t('pagination.previous') }}</span></a>
             {% endif %}
-            {% if page_numbers %}
             <div class="page-numbers">
                 {% for number in page_numbers %}
                 {% if number is none %}
@@ -64,9 +63,6 @@
                 {% endif %}
                 {% endfor %}
             </div>
-            {% else %}
-            <span aria-current="page">{{ page }} / {{ total }}</span>
-            {% endif %}
             {% if next_path %}
             <a rel="next" href="{{ page_url(next_path) }}" aria-label="{{ t('pagination.next') }}"><span>{{ t('pagination.next') }}</span> →</a>
             {% endif %}

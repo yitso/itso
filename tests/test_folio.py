@@ -130,6 +130,8 @@ class FolioTest(unittest.TestCase):
         first = self.page("/posts/")
         second = self.page("/posts/page/2/")
         self.assertEqual(first.count('class="post-item"'), 10)
+        self.assertIn('<a href="/itso/posts/page/2/">2</a>', first)
+        self.assertIn('<span aria-current="page">2</span>', second)
         self.assertIn('rel="next" href="/itso/posts/page/2/"', first)
         self.assertIn('rel="prev" href="/itso/posts/"', second)
         self.assertNotIn('rel="next"', second)
@@ -162,17 +164,6 @@ class FolioTest(unittest.TestCase):
             self.assertIn('<a href="/itso/posts/">1</a>', last)
             self.assertIn('<span aria-current="page">10</span>', last)
             self.assertNotIn('href="/itso/posts/page/1/"', last)
-
-    def test_simple_post_pagination(self):
-        for mode in ("simple", None):
-            if mode:
-                self.config["post_pagination"] = mode
-            else:
-                self.config.pop("post_pagination")
-            first = self.page("/posts/")
-            self.assertIn('<span aria-current="page">1 / 2</span>', first)
-            self.assertNotIn('class="page-numbers"', first)
-            self.assertIn('rel="next" href="/itso/posts/page/2/"', first)
 
     def test_thought_batches_skip_empty_files_and_keep_stable_cursor(self):
         for day in range(1, 11):

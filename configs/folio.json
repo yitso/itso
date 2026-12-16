@@ -13,7 +13,6 @@
   "thoughts": "content/thoughts",
   "about": "content/about.md",
   "posts": "content/example-posts",
-  "post_pagination": "numbered",
   "pinned_post_ids": [
     "welcome-itso"
   ],

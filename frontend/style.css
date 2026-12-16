@@ -1271,7 +1271,6 @@ body:has(> .site-announcement) {
     font-variant-numeric: tabular-nums;
 }
 
-.posts-pagination > span, .page-numbers { grid-column: 2; }
 .posts-pagination [rel="prev"] { justify-self: start; }
 .posts-pagination [rel="next"] { grid-column: 3; justify-self: end; }
 .posts-pagination a, .thoughts-more a {
@@ -1281,6 +1280,7 @@ body:has(> .site-announcement) {
 }
 
 .page-numbers {
+    grid-column: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1312,11 +1312,11 @@ body:has(> .site-announcement) {
 @media (max-width: 575px) {
     .page-numbers { font-size: clamp(13px, 4vw, 15px); }
 
-    .posts-pagination:has(.page-numbers) > a {
+    .posts-pagination > a {
         min-width: 28px;
         font-size: 18px;
         text-decoration: none;
     }
 
-    .posts-pagination:has(.page-numbers) > a span { display: none; }
+    .posts-pagination > a span { display: none; }
 }
