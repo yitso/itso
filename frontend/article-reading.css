@@ -86,30 +86,24 @@
     font-size: 0.65em;
     font-weight: 500;
     text-decoration: none;
-    opacity: 0.55;
+    opacity: 0;
     vertical-align: middle;
     transition: opacity 0.15s ease, color 0.15s ease;
 }
 
 .heading-anchor:hover,
-.heading-anchor:focus {
+.heading-anchor:focus-visible {
     color: var(--accent-strong);
-    opacity: 1;
-    outline: none;
 }
 
-@media (hover: hover) {
-    .post-content h2 .heading-anchor,
-    .post-content h3 .heading-anchor,
-    .post-content h4 .heading-anchor {
-        opacity: 0;
-    }
+.post-content :is(h2, h3, h4):hover .heading-anchor,
+.heading-anchor:focus-visible {
+    opacity: 1;
+}
 
-    .post-content h2:hover .heading-anchor,
-    .post-content h3:hover .heading-anchor,
-    .post-content h4:hover .heading-anchor,
-    .heading-anchor:focus {
-        opacity: 1;
+@media (hover: none) and (pointer: coarse) {
+    .heading-anchor {
+        display: none;
     }
 }
 
