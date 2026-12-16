@@ -8,6 +8,7 @@ from xml.etree import ElementTree
 from app import create_app
 from app.build import build_static_site
 from app.config import get_config
+from app.pagination import page_numbers
 from app.services.content import article_neighbors, get_site_config, load_article_metadata, process_markdown
 
 
@@ -142,6 +143,36 @@ class FolioTest(unittest.TestCase):
             with patch("app.routes.load_article_metadata", return_value=articles[:count]):
                 self.assertNotIn('class="posts-pagination"', self.page("/posts/"))
                 self.assertEqual(self.client.get("/posts/page/2/").status_code, 404)
+
+    def test_numbered_post_pagination(self):
+        self.assertEqual(page_numbers(1, 10), [1, 2, None, 9, 10])
+        self.assertEqual(page_numbers(5, 10), [1, 2, 3, 4, 5, 6, None, 9, 10])
+        self.assertEqual(page_numbers(6, 12), [1, 2, None, 5, 6, 7, None, 11, 12])
+        self.assertEqual(page_numbers(10, 10), [1, 2, None, 9, 10])
+        self.assertEqual(page_numbers(2, 3), [1, 2, 3])
+
+        articles = load_article_metadata()[:10] * 10
+        with patch("app.routes.load_article_metadata", return_value=articles):
+            first = self.page("/posts/")
+            self.assertIn('<span aria-current="page">1</span>', first)
+            self.assertIn('<span aria-hidden="true">…</span>', first)
+            self.assertIn('<a href="/itso/posts/page/10/">10</a>', first)
+            self.assertNotIn('/itso/posts/page/3/', first)
+            last = self.page("/posts/page/10/")
+            self.assertIn('<a href="/itso/posts/">1</a>', last)
+            self.assertIn('<span aria-current="page">10</span>', last)
+            self.assertNotIn('href="/itso/posts/page/1/"', last)
+
+    def test_simple_post_pagination(self):
+        for mode in ("simple", None):
+            if mode:
+                self.config["post_pagination"] = mode
+            else:
+                self.config.pop("post_pagination")
+            first = self.page("/posts/")
+            self.assertIn('<span aria-current="page">1 / 2</span>', first)
+            self.assertNotIn('class="page-numbers"', first)
+            self.assertIn('rel="next" href="/itso/posts/page/2/"', first)
 
     def test_thought_batches_skip_empty_files_and_keep_stable_cursor(self):
         for day in range(1, 11):

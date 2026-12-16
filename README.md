@@ -66,6 +66,16 @@ Preview static output locally:
 npx serve dist
 ```
 
+## Post pagination
+
+The post list shows ten posts per page. Set `"post_pagination": "numbered"`
+at the top level of your site JSON to add page links between Previous and Next.
+For example, the first of ten pages shows `1 2 … 9 10`. On narrow screens
+the arrows keep their labels for screen readers.
+
+Set `"post_pagination": "simple"` or omit the setting to keep the
+`1 / 10` counter. Both modes hide navigation when there is only one page.
+
 ## Visitor analytics
 
 All providers are off by default. In your site JSON (see
